@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Multi-Column Footer",
+    "industry_fit": "Corporate, SaaS",
+    "ai_prompt": "Four-column footer with logo, links, contact info, and social icons. Clean layout with subtle dividers."
+  },
+  {
+    "id": 2,
+    "name": "Minimal Centered Footer",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Centered logo, minimal links, and copyright text with lots of whitespace."
+  },
+  {
+    "id": 3,
+    "name": "Newsletter Signup Footer",
+    "industry_fit": "SaaS, Startups",
+    "ai_prompt": "Footer with email input field and CTA button for newsletter subscription."
+  },
+  {
+    "id": 4,
+    "name": "Dark Mode Footer",
+    "industry_fit": "Tech Companies",
+    "ai_prompt": "Dark background with light text and hover effects for links."
+  },
+  {
+    "id": 5,
+    "name": "Glassmorphism Footer",
+    "industry_fit": "Modern Tech",
+    "ai_prompt": "Frosted glass effect with blurred background and soft glow."
+  },
+  {
+    "id": 6,
+    "name": "Gradient Background Footer",
+    "industry_fit": "Startups",
+    "ai_prompt": "Footer with vibrant gradient background and white text."
+  },
+  {
+    "id": 7,
+    "name": "Split Footer Layout",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Left side logo and text, right side navigation links."
+  },
+  {
+    "id": 8,
+    "name": "Mega Footer",
+    "industry_fit": "E-commerce",
+    "ai_prompt": "Large footer with multiple columns, categories, and links."
+  },
+  {
+    "id": 9,
+    "name": "Sticky Footer Bar",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Footer sticks to bottom with key navigation links."
+  },
+  {
+    "id": 10,
+    "name": "Wave Divider Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Top edge of footer uses SVG wave shape divider."
+  },
+  {
+    "id": 11,
+    "name": "Social Focus Footer",
+    "industry_fit": "Influencers, Brands",
+    "ai_prompt": "Large social media icons prominently displayed."
+  },
+  {
+    "id": 12,
+    "name": "Minimal Inline Footer",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Simple inline links and copyright text."
+  },
+  {
+    "id": 13,
+    "name": "Centered CTA Footer",
+    "industry_fit": "SaaS",
+    "ai_prompt": "CTA section above footer links encouraging sign-up."
+  },
+  {
+    "id": 14,
+    "name": "Image Background Footer",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Footer overlaid on background image with gradient overlay."
+  },
+  {
+    "id": 15,
+    "name": "Accordion Footer",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Collapsible sections for links optimized for mobile."
+  },
+  {
+    "id": 16,
+    "name": "Parallax Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Footer layered with parallax scrolling background."
+  },
+  {
+    "id": 17,
+    "name": "Icon Grid Footer",
+    "industry_fit": "Startups",
+    "ai_prompt": "Grid of icons representing services or links."
+  },
+  {
+    "id": 18,
+    "name": "Floating Card Footer",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Footer content inside floating card with shadow."
+  },
+  {
+    "id": 19,
+    "name": "Split Background Footer",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background split into sections for different content areas."
+  },
+  {
+    "id": 20,
+    "name": "Animated Link Hover Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Links with animated underline or color transitions on hover."
+  },
+  {
+    "id": 21,
+    "name": "Minimal Logo Footer",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Only logo and minimal text centered."
+  },
+  {
+    "id": 22,
+    "name": "Contact Info Focus Footer",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Prominent display of address, phone, and email."
+  },
+  {
+    "id": 23,
+    "name": "Footer with Map",
+    "industry_fit": "Local Businesses",
+    "ai_prompt": "Embedded map showing business location."
+  },
+  {
+    "id": 24,
+    "name": "3D Depth Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Footer elements layered with depth and shadow effects."
+  },
+  {
+    "id": 25,
+    "name": "Neumorphism Footer",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Soft shadows and neumorphic design style."
+  },
+  {
+    "id": 26,
+    "name": "Footer with Testimonials",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Include a short testimonial snippet above links."
+  },
+  {
+    "id": 27,
+    "name": "Hover Expand Sections",
+    "industry_fit": "Creative",
+    "ai_prompt": "Sections expand on hover to show more links."
+  },
+  {
+    "id": 28,
+    "name": "Full Width Divider Footer",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Clean footer separated by horizontal divider lines."
+  },
+  {
+    "id": 29,
+    "name": "Animated Background Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Subtle animated shapes or gradients in background."
+  },
+  {
+    "id": 30,
+    "name": "Compact Footer Bar",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Slim footer with essential links only."
+  },
+  {
+    "id": 31,
+    "name": "Split Columns with Icons",
+    "industry_fit": "Tech",
+    "ai_prompt": "Columns with icons next to link titles."
+  },
+  {
+    "id": 32,
+    "name": "Footer with Stats",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Display company stats above links."
+  },
+  {
+    "id": 33,
+    "name": "Minimal Dark Footer",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Dark minimal footer with subtle typography."
+  },
+  {
+    "id": 34,
+    "name": "Grid-Based Footer",
+    "industry_fit": "Agencies",
+    "ai_prompt": "CSS grid layout with structured sections."
+  },
+  {
+    "id": 35,
+    "name": "Split CTA + Footer",
+    "industry_fit": "Startups",
+    "ai_prompt": "CTA section blended into footer layout."
+  },
+  {
+    "id": 36,
+    "name": "Animated Social Icons",
+    "industry_fit": "Creative",
+    "ai_prompt": "Social icons animate on hover."
+  },
+  {
+    "id": 37,
+    "name": "Footer with Timeline",
+    "industry_fit": "Startups",
+    "ai_prompt": "Timeline showing company milestones."
+  },
+  {
+    "id": 38,
+    "name": "Full Screen Footer",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Footer fills entire viewport with immersive design."
+  },
+  {
+    "id": 39,
+    "name": "Layered Cards Footer",
+    "industry_fit": "Creative",
+    "ai_prompt": "Content arranged in layered cards."
+  },
+  {
+    "id": 40,
+    "name": "Minimal Text Footer",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Only essential text with elegant spacing."
+  },
+  {
+    "id": 41,
+    "name": "Footer with Blog Links",
+    "industry_fit": "Content Platforms",
+    "ai_prompt": "Display latest blog posts in footer."
+  },
+  {
+    "id": 42,
+    "name": "Split Image Footer",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Half image, half footer content layout."
+  },
+  {
+    "id": 43,
+    "name": "Animated Gradient Footer",
+    "industry_fit": "Startups",
+    "ai_prompt": "Background gradient slowly animates."
+  },
+  {
+    "id": 44,
+    "name": "Footer with App Download Links",
+    "industry_fit": "Mobile Apps",
+    "ai_prompt": "Include App Store and Play Store buttons."
+  },
+  {
+    "id": 45,
+    "name": "Compact Icon Footer",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Icons only with tooltips on hover."
+  },
+  {
+    "id": 46,
+    "name": "Interactive Footer Navigation",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Navigation links animate with hover interactions."
+  },
+  {
+    "id": 47,
+    "name": "Footer with Language Selector",
+    "industry_fit": "Global Companies",
+    "ai_prompt": "Include dropdown for language selection."
+  },
+  {
+    "id": 48,
+    "name": "AI Chat Footer",
+    "industry_fit": "AI Platforms",
+    "ai_prompt": "Footer includes chatbot entry point."
+  },
+  {
+    "id": 49,
+    "name": "Floating Minimal Footer",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Footer floats above page with shadow."
+  },
+  {
+    "id": 50,
+    "name": "Expandable Full Footer",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Footer expands to reveal full site navigation."
+  }
+]

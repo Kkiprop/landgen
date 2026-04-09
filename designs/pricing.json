@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Pricing Cards",
+    "industry_fit": "SaaS, Startups",
+    "ai_prompt": "Three-column pricing cards with plan name, price, features list, and CTA button. Highlight the middle plan."
+  },
+  {
+    "id": 2,
+    "name": "Toggle Monthly/Yearly",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Pricing cards with toggle switch to switch between monthly and yearly pricing with smooth animation."
+  },
+  {
+    "id": 3,
+    "name": "Minimal Pricing Table",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Simple table layout comparing plans with clean typography and subtle dividers."
+  },
+  {
+    "id": 4,
+    "name": "Glassmorphism Pricing Cards",
+    "industry_fit": "Modern Tech",
+    "ai_prompt": "Frosted glass cards with blurred backgrounds and glowing borders."
+  },
+  {
+    "id": 5,
+    "name": "Dark Neon Pricing",
+    "industry_fit": "Gaming, Cybersecurity",
+    "ai_prompt": "Dark UI with neon glowing pricing cards and hover effects."
+  },
+  {
+    "id": 6,
+    "name": "Horizontal Pricing Cards",
+    "industry_fit": "Enterprise",
+    "ai_prompt": "Wide horizontal cards with features on the right and pricing on the left."
+  },
+  {
+    "id": 7,
+    "name": "Pricing Slider",
+    "industry_fit": "Product Tools",
+    "ai_prompt": "Interactive slider to adjust pricing based on usage or quantity."
+  },
+  {
+    "id": 8,
+    "name": "Feature Comparison Matrix",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Grid comparing features across plans with checkmarks and icons."
+  },
+  {
+    "id": 9,
+    "name": "Stacked Pricing Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards stacked with slight rotation and depth, straightening on hover."
+  },
+  {
+    "id": 10,
+    "name": "Accordion Pricing",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Expandable sections for each plan showing features when clicked."
+  },
+  {
+    "id": 11,
+    "name": "Pricing Tabs by Category",
+    "industry_fit": "Platforms",
+    "ai_prompt": "Tabs switch between pricing categories like personal, business, enterprise."
+  },
+  {
+    "id": 12,
+    "name": "Minimal Big Price Display",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Large typography for pricing with minimal supporting text."
+  },
+  {
+    "id": 13,
+    "name": "Gradient Pricing Cards",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with vibrant gradient backgrounds and white text."
+  },
+  {
+    "id": 14,
+    "name": "Hover Expand Pricing",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Cards expand on hover to reveal more features."
+  },
+  {
+    "id": 15,
+    "name": "Split Screen Pricing",
+    "industry_fit": "Tech Companies",
+    "ai_prompt": "Left side plan details, right side visual or illustration."
+  },
+  {
+    "id": 16,
+    "name": "Parallax Pricing Section",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Pricing cards layered over parallax background."
+  },
+  {
+    "id": 17,
+    "name": "Carousel Pricing",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Swipeable pricing cards with pagination dots."
+  },
+  {
+    "id": 18,
+    "name": "Floating Pricing Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards float with subtle animation and hover movement."
+  },
+  {
+    "id": 19,
+    "name": "Outlined Minimal Cards",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Thin border cards with hover fill animation."
+  },
+  {
+    "id": 20,
+    "name": "3D Flip Pricing Cards",
+    "industry_fit": "Creative Studios",
+    "ai_prompt": "Cards flip to reveal more pricing details."
+  },
+  {
+    "id": 21,
+    "name": "Pricing with Video Preview",
+    "industry_fit": "Product Companies",
+    "ai_prompt": "Each plan includes a small video preview of features."
+  },
+  {
+    "id": 22,
+    "name": "Blur to Focus Pricing",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Cards appear blurred and sharpen on scroll."
+  },
+  {
+    "id": 23,
+    "name": "Masonry Pricing Grid",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Masonry layout with varying card heights."
+  },
+  {
+    "id": 24,
+    "name": "Pricing Timeline",
+    "industry_fit": "Startups",
+    "ai_prompt": "Timeline showing pricing tiers as growth stages."
+  },
+  {
+    "id": 25,
+    "name": "Interactive Tooltip Features",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Hovering features shows tooltip explanations."
+  },
+  {
+    "id": 26,
+    "name": "Split Cards with Icons",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Icon section paired with pricing details."
+  },
+  {
+    "id": 27,
+    "name": "Sticky Scroll Pricing",
+    "industry_fit": "Product Design",
+    "ai_prompt": "Pricing cards stay sticky while features scroll."
+  },
+  {
+    "id": 28,
+    "name": "Full Width Pricing Panels",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Each plan takes full viewport width."
+  },
+  {
+    "id": 29,
+    "name": "Minimal Inline Pricing",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Pricing embedded directly into content sections."
+  },
+  {
+    "id": 30,
+    "name": "Animated Price Counter",
+    "industry_fit": "Finance",
+    "ai_prompt": "Prices animate counting up when visible."
+  },
+  {
+    "id": 31,
+    "name": "Card Stack Flip Pricing",
+    "industry_fit": "Creative",
+    "ai_prompt": "Stack of pricing cards flipping one by one."
+  },
+  {
+    "id": 32,
+    "name": "Isometric Pricing Blocks",
+    "industry_fit": "Tech",
+    "ai_prompt": "3D isometric blocks representing plans."
+  },
+  {
+    "id": 33,
+    "name": "Expandable Feature Lists",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Feature lists expand within cards on click."
+  },
+  {
+    "id": 34,
+    "name": "Animated Gradient Borders",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with animated gradient borders."
+  },
+  {
+    "id": 35,
+    "name": "Wave Background Pricing",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Animated wave background behind pricing."
+  },
+  {
+    "id": 36,
+    "name": "Layered Depth Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards layered with shadows responding to cursor."
+  },
+  {
+    "id": 37,
+    "name": "Comparison Toggle Plans",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Toggle between plan comparisons dynamically."
+  },
+  {
+    "id": 38,
+    "name": "Minimal Vertical Stack",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Vertically stacked plans with elegant spacing."
+  },
+  {
+    "id": 39,
+    "name": "Animated Icon Pricing",
+    "industry_fit": "Startups",
+    "ai_prompt": "Each plan includes animated icons."
+  },
+  {
+    "id": 40,
+    "name": "Hover Glow Pricing Cards",
+    "industry_fit": "Gaming",
+    "ai_prompt": "Cards glow with light effects on hover."
+  },
+  {
+    "id": 41,
+    "name": "Split Background Pricing",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background divided into sections for each plan."
+  },
+  {
+    "id": 42,
+    "name": "Compact Badge Pricing",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Small compact pricing badges in grid."
+  },
+  {
+    "id": 43,
+    "name": "Animated Underline Pricing",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Underline animates under price values."
+  },
+  {
+    "id": 44,
+    "name": "Grid with Ratings/Trust Badges",
+    "industry_fit": "E-commerce",
+    "ai_prompt": "Include trust badges and ratings within pricing cards."
+  },
+  {
+    "id": 45,
+    "name": "Expandable Modal Pricing",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Click opens modal with full plan breakdown."
+  },
+  {
+    "id": 46,
+    "name": "Interactive Calculator Pricing",
+    "industry_fit": "Product Tools",
+    "ai_prompt": "User inputs values to calculate custom pricing."
+  },
+  {
+    "id": 47,
+    "name": "Full Screen Pricing Slider",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Each pricing plan fills the screen in a slider."
+  },
+  {
+    "id": 48,
+    "name": "Minimal Outline Pricing",
+    "industry_fit": "Modern SaaS",
+    "ai_prompt": "Thin outlined cards with subtle hover effects."
+  },
+  {
+    "id": 49,
+    "name": "Animated Background Shapes",
+    "industry_fit": "Creative",
+    "ai_prompt": "Abstract shapes animate behind pricing cards."
+  },
+  {
+    "id": 50,
+    "name": "AI Dynamic Pricing Grid",
+    "industry_fit": "AI Platforms",
+    "ai_prompt": "Dynamic pricing adjusts based on user selections with real-time updates."
+  }
+]

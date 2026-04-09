@@ -1,0 +1,304 @@
+{
+  "services_designs": [
+    {
+      "id": 1,
+      "name": "The Hover Reveal Card",
+      "industry_fit": "Creative Agencies, Digital Marketing",
+      "ai_prompt": "Grid of cards with solid background colors. On hover, the background image fades in and the text shifts upward to reveal a 'Learn More' button. Use CSS transitions (0.3s)."
+    },
+    {
+      "id": 2,
+      "name": "The Feature-Rich Bento",
+      "industry_fit": "SaaS, Tech Products",
+      "ai_prompt": "Bento-grid layout with varied card sizes. Primary service takes 2x2 space with a large icon. Secondary services are 1x1. Use bg-gray-50 and thin borders."
+    },
+    {
+      "id": 3,
+      "name": "The Glassmorphism Stack",
+      "industry_fit": "Fintech, Crypto, Modern Apps",
+      "ai_prompt": "Vibrant gradient background. Services are displayed in semi-transparent 'glass' cards with a backdrop-filter blur. Glowing borders on hover."
+    },
+    {
+      "id": 4,
+      "name": "The Vertical Accordion",
+      "industry_fit": "Legal, Consulting, Logistics",
+      "ai_prompt": "Full-width vertical segments. Clicking a segment expands it to show detailed service descriptions and a related image. Others collapse smoothly."
+    },
+    {
+      "id": 5,
+      "name": "The Isometric Icon Grid",
+      "industry_fit": "Software Dev, IT Support",
+      "ai_prompt": "Centered 3-column grid. Each service features a large 3D isometric SVG icon. Clean sans-serif typography and high-contrast primary buttons."
+    },
+    {
+      "id": 6,
+      "name": "The Side-Scrolling Track",
+      "industry_fit": "Photography, Portfolio, Studios",
+      "ai_prompt": "Horizontal overflow-x scroll container. Services move horizontally on scroll. Large high-res imagery for each service background."
+    },
+    {
+      "id": 7,
+      "name": "The Minimalist Numbered List",
+      "industry_fit": "Editorial, Architecture, Luxury",
+      "ai_prompt": "Large outlined numbers (01, 02, 03). Service title in bold serif. Descriptions appear only when the user hovers over the number."
+    },
+    {
+      "id": 8,
+      "name": "The Interactive Hexagon",
+      "industry_fit": "Biotech, Engineering, Science",
+      "ai_prompt": "Honey-comb hexagon grid layout. Each hexagon represents a service. On hover, the hexagon scales up and changes color with a glow effect."
+    },
+    {
+      "id": 9,
+      "name": "The Dark Mode Neon Cards",
+      "industry_fit": "Gaming, Cybersecurity, Nightlife",
+      "ai_prompt": "Black background. Cards have neon-colored box-shadows. On hover, the neon glow intensifies and the icon rotates 360 degrees."
+    },
+    {
+      "id": 10,
+      "name": "The Circular Orbit Services",
+      "industry_fit": "Marketing, Social Media",
+      "ai_prompt": "Main brand logo in the center. Services orbit the center in a circular path. Hovering an orbital item stops the animation and shows detail."
+    },
+    {
+      "id": 11,
+      "name": "The Split Image-Text Row",
+      "industry_fit": "Construction, Real Estate",
+      "ai_prompt": "Alternating rows. Row 1: Image Left, Text Right. Row 2: Text Left, Image Right. Use subtle parallax on the images."
+    },
+    {
+      "id": 12,
+      "name": "The Floating 3D Cards",
+      "industry_fit": "App Development, Startups",
+      "ai_prompt": "3D tilt effect on cards using Vanilla-tilt.js style. Cards 'float' over a light mesh gradient background. Soft, deep shadows."
+    },
+    {
+      "id": 13,
+      "name": "The Tabbed Dashboard",
+      "industry_fit": "B2B SaaS, CRM Tools",
+      "ai_prompt": "Sidebar with service names as tabs. Main area updates with service-specific features, screenshots, and pricing on click."
+    },
+    {
+      "id": 14,
+      "name": "The Massive Typography Grid",
+      "industry_fit": "Fashion, Design Agencies",
+      "ai_prompt": "Services listed in massive 80px font. Hovering a word reveals a small thumbnail image following the cursor (cursor-tracking)."
+    },
+    {
+      "id": 15,
+      "name": "The Step-by-Step Flow",
+      "industry_fit": "Onboarding, Consulting",
+      "ai_prompt": "A continuous zig-zag line connecting service cards. Each card represents a stage in the service delivery process."
+    },
+    {
+      "id": 16,
+      "name": "The Video Background Cards",
+      "industry_fit": "Production, Events, Travel",
+      "ai_prompt": "Grid of cards. Each card has a muted auto-playing background video. White overlay text with a 'Play' icon to open a full video modal."
+    },
+    {
+      "id": 17,
+      "name": "The Border-Trace Animation",
+      "industry_fit": "Modern Web, Portfolio",
+      "ai_prompt": "Minimal white cards. On hover, a colorful border 'draws' itself around the card using SVG stroke-dasharray animation."
+    },
+    {
+      "id": 18,
+      "name": "The brutalist Block Design",
+      "industry_fit": "Underground Music, Streetwear",
+      "ai_prompt": "Heavy 4px black borders. Non-traditional spacing. Bright primary colors. All caps bold typography."
+    },
+    {
+      "id": 19,
+      "name": "The Icon-Only Minimalist",
+      "industry_fit": "Freelancers, Minimalist Brands",
+      "ai_prompt": "Small, elegant line-art icons in a 4-column grid. Service titles appear in a tooltip when the icon is hovered."
+    },
+    {
+      "id": 20,
+      "name": "The Perspective Mockup",
+      "industry_fit": "UI/UX Design, App Builders",
+      "ai_prompt": "Services displayed inside tilted device mockups (iPhone/Laptop). Text labels are placed adjacent to the screens."
+    },
+    {
+      "id": 21,
+      "name": "The Gradient Border Glow",
+      "industry_fit": "Web3, Fintech",
+      "ai_prompt": "Dark background. Cards have transparent backgrounds but 2px gradient borders. The border 'rotates' colors slowly."
+    },
+    {
+      "id": 22,
+      "name": "The Storytelling Scroll",
+      "industry_fit": "Non-Profit, Education",
+      "ai_prompt": "Single column layout. As the user scrolls, text fades in and out while the background image remains fixed (Scrollytelling)."
+    },
+    {
+      "id": 23,
+      "name": "The Comparison Toggle",
+      "industry_fit": "Software Tiers, Hosting",
+      "ai_prompt": "A toggle switch (e.g., 'Basic' vs 'Pro') that swaps the service grid content between two different service sets."
+    },
+    {
+      "id": 24,
+      "name": "The Animated Infographic",
+      "industry_fit": "Solar Energy, Mechanics",
+      "ai_prompt": "A central diagram of a house/machine. Clicking parts of the diagram highlights the specific service related to that part."
+    },
+    {
+      "id": 25,
+      "name": "The Pastels & Blobs",
+      "industry_fit": "Parenting, Wellness, Kids",
+      "ai_prompt": "Service icons are placed inside organic 'blob' shapes. Pastel color palette. Soft rounded fonts and friendly copy."
+    },
+    {
+      "id": 26,
+      "name": "The Timeline Milestone",
+      "industry_fit": "Project Management, HR",
+      "ai_prompt": "Horizontal timeline. Hovering over a year or milestone reveals the specific services offered at that stage of growth."
+    },
+    {
+      "id": 27,
+      "name": "The Magnified Text",
+      "industry_fit": "Copywriting, SEO Agencies",
+      "ai_prompt": "Text-only section. On hover, the service name is magnified (scaled) and the surrounding text becomes blurry."
+    },
+    {
+      "id": 28,
+      "name": "The Masked Image Reveal",
+      "industry_fit": "Photography, Film",
+      "ai_prompt": "Cards with service names. On hover, the text acts as a mask, revealing a video or high-quality image behind the letters."
+    },
+    {
+      "id": 29,
+      "name": "The Skeuomorphic Buttons",
+      "industry_fit": "Retro Brands, Industrial",
+      "ai_prompt": "Services presented as physical 'buttons' with realistic shadows and press-down animations. Metallic or plastic textures."
+    },
+    {
+      "id": 30,
+      "name": "The Circular Progress Cards",
+      "industry_fit": "Fitness, Health, Coaching",
+      "ai_prompt": "Each card features a circular progress ring showing 'Client Success Rate' or 'Satisfaction' for that service."
+    },
+    {
+      "id": 31,
+      "name": "The Geometric Patterns",
+      "industry_fit": "Textiles, Graphic Design",
+      "ai_prompt": "Background uses repeating geometric SVG patterns. Services are placed in high-contrast white boxes with sharp corners."
+    },
+    {
+      "id": 32,
+      "name": "The Chat-Based Picker",
+      "industry_fit": "Customer Support AI, Bots",
+      "ai_prompt": "Simulated chat interface. Bot asks 'What are you looking for?' and offers service buttons as response options."
+    },
+    {
+      "id": 33,
+      "name": "The Map-Linked Services",
+      "industry_fit": "Logistics, Field Services",
+      "ai_prompt": "Split screen. Left: List of services. Right: A map showing where those services are currently being deployed."
+    },
+    {
+      "id": 34,
+      "name": "The Sticky Header Grid",
+      "industry_fit": "Documentation, Large SaaS",
+      "ai_prompt": "Section headers (e.g., 'Development', 'Marketing') stick to the top as the user scrolls through categories of services."
+    },
+    {
+      "id": 35,
+      "name": "The Testimonial-Service Hybrid",
+      "industry_fit": "Consulting, Freelance",
+      "ai_prompt": "Each service card includes a small 'snippet' of a testimonial from a client who used that specific service."
+    },
+    {
+      "id": 36,
+      "name": "The Blueprint Layout",
+      "industry_fit": "Engineering, CAD Services",
+      "ai_prompt": "Blue background with white grid lines. Text and icons look like technical drawings. Monospaced font usage."
+    },
+    {
+      "id": 37,
+      "name": "The Card-Deck Shuffle",
+      "industry_fit": "Creative Agencies",
+      "ai_prompt": "Services appear as a stacked deck of cards. Clicking the top card 'shuffles' it to the back to reveal the next service."
+    },
+    {
+      "id": 38,
+      "name": "The Parallax Background",
+      "industry_fit": "Nature, Tourism",
+      "ai_prompt": "Full-height section with a fixed background image. Content cards scroll over the top with different speeds."
+    },
+    {
+      "id": 39,
+      "name": "The Social Proof Count",
+      "industry_fit": "Marketing Agencies",
+      "ai_prompt": "Each service card displays a live counter of 'Active Projects' or 'Happy Clients' for that particular service."
+    },
+    {
+      "id": 40,
+      "name": "The Color-Transition Grid",
+      "industry_fit": "Art, Branding",
+      "ai_prompt": "Grid of white cards. On hover, the entire section's background color changes to match the service's brand color."
+    },
+    {
+      "id": 41,
+      "name": "The Filterable Gallery",
+      "industry_fit": "Photography, Development",
+      "ai_prompt": "Buttons at the top to filter services by category (Web, Mobile, Cloud). Grid items animate in/out during filtering."
+    },
+    {
+      "id": 42,
+      "name": "The Perspective Depth",
+      "industry_fit": "Logistics, VR/AR",
+      "ai_prompt": "Service cards are arranged in a 3D tunnel perspective. Scrolling moves the user 'through' the tunnel."
+    },
+    {
+      "id": 43,
+      "name": "The Underline Animation",
+      "industry_fit": "Minimalist Blogs, Writers",
+      "ai_prompt": "Simple list of services. On hover, a thick colorful underline expands from the center with a bounce effect."
+    },
+    {
+      "id": 44,
+      "name": "The Interactive Heatmap",
+      "industry_fit": "Data Analytics, AI",
+      "ai_prompt": "Background is a heatmap. Service icons are 'hotspots' that glow when the user moves near them."
+    },
+    {
+      "id": 45,
+      "name": "The Pricing-Service Hybrid",
+      "industry_fit": "Subscription Apps",
+      "ai_prompt": "Service cards that immediately show the 'Starting at' price and a primary 'Subscribe' button."
+    },
+    {
+      "id": 46,
+      "name": "The Spotlight Reveal",
+      "industry_fit": "Mystery, High-End Events",
+      "ai_prompt": "Dark section. User moves a 'spotlight' (cursor mask) to see service icons and text hidden in the dark."
+    },
+    {
+      "id": 47,
+      "name": "The Grid with Progress Tracks",
+      "industry_fit": "Course Platforms, EdTech",
+      "ai_prompt": "Services shown as modules. A progress bar at the bottom of each card indicates how many people are currently enrolled."
+    },
+    {
+      "id": 48,
+      "name": "The Marquee Service Bar",
+      "industry_fit": "Fast-paced Tech, News",
+      "ai_prompt": "Continuous horizontal marquee of service titles. Clicking a title opens a side-drawer with full details."
+    },
+    {
+      "id": 49,
+      "name": "The Floating Bubble Menu",
+      "industry_fit": "Apps, Mobile First",
+      "ai_prompt": "Services are floating bubbles of different sizes. They drift and bounce off each other. Clicking one expands it."
+    },
+    {
+      "id": 50,
+      "name": "The Terminal Command Picker",
+      "industry_fit": "DevOps, Security",
+      "ai_prompt": "User types 'service list' in a terminal hero. The services are output as a structured list with 'Check' commands."
+    }
+  ]
+}

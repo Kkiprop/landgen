@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Profile Cards",
+    "industry_fit": "Corporate, SaaS",
+    "ai_prompt": "Grid of team member cards with circular avatars, name, role, and social icons. Subtle shadow and hover elevation."
+  },
+  {
+    "id": 2,
+    "name": "Hover Reveal Bio",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Team photos with overlay. On hover, bio and social links fade in over the image."
+  },
+  {
+    "id": 3,
+    "name": "Minimal Text Profiles",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Large typography with names and roles only. Images appear on hover or click."
+  },
+  {
+    "id": 4,
+    "name": "Split Screen Profiles",
+    "industry_fit": "Tech Companies",
+    "ai_prompt": "Left side image, right side details. Alternate layout per row."
+  },
+  {
+    "id": 5,
+    "name": "Team Carousel",
+    "industry_fit": "Startups, Mobile-first",
+    "ai_prompt": "Horizontal carousel of team cards with swipe and arrow navigation."
+  },
+  {
+    "id": 6,
+    "name": "3D Flip Cards",
+    "industry_fit": "Creative Studios",
+    "ai_prompt": "Cards flip on hover to reveal detailed bio and contact info."
+  },
+  {
+    "id": 7,
+    "name": "Glassmorphism Profiles",
+    "industry_fit": "Modern Tech",
+    "ai_prompt": "Frosted glass cards with blurred backgrounds and soft glow effects."
+  },
+  {
+    "id": 8,
+    "name": "Dark Mode Neon Profiles",
+    "industry_fit": "Gaming, Cybersecurity",
+    "ai_prompt": "Dark background with neon outlines and glowing hover effects."
+  },
+  {
+    "id": 9,
+    "name": "Full Width Spotlight",
+    "industry_fit": "Leadership Teams",
+    "ai_prompt": "One featured member per row with large image and detailed bio."
+  },
+  {
+    "id": 10,
+    "name": "Masonry Team Grid",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Masonry layout with varying card heights and casual arrangement."
+  },
+  {
+    "id": 11,
+    "name": "Circular Avatar Grid",
+    "industry_fit": "Startups",
+    "ai_prompt": "Grid of circular avatars with names below. Hover reveals additional info."
+  },
+  {
+    "id": 12,
+    "name": "Interactive Tabs Team",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Tabs for departments. Clicking switches team members displayed."
+  },
+  {
+    "id": 13,
+    "name": "Accordion Bios",
+    "industry_fit": "Consulting",
+    "ai_prompt": "List of names expanding into full bios when clicked."
+  },
+  {
+    "id": 14,
+    "name": "Floating Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards float with subtle animation and hover movement."
+  },
+  {
+    "id": 15,
+    "name": "Image Overlay Gradient",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Photos with gradient overlay and text anchored at bottom."
+  },
+  {
+    "id": 16,
+    "name": "Side Scroll Team",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Horizontally scrollable team section with snap scrolling."
+  },
+  {
+    "id": 17,
+    "name": "Parallax Team Cards",
+    "industry_fit": "Creative Brands",
+    "ai_prompt": "Cards move at different speeds on scroll for depth effect."
+  },
+  {
+    "id": 18,
+    "name": "Animated SVG Avatars",
+    "industry_fit": "Tech, AI",
+    "ai_prompt": "Use SVG illustrations or avatars with subtle animation."
+  },
+  {
+    "id": 19,
+    "name": "Minimal Grid with Hover Scale",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Clean grid with hover scale and shadow increase."
+  },
+  {
+    "id": 20,
+    "name": "Team Timeline",
+    "industry_fit": "Startups",
+    "ai_prompt": "Timeline showing when members joined with photos and milestones."
+  },
+  {
+    "id": 21,
+    "name": "Card Stack Effect",
+    "industry_fit": "Creative Studios",
+    "ai_prompt": "Cards stacked and slightly rotated, straightening on hover."
+  },
+  {
+    "id": 22,
+    "name": "Hover Zoom Portraits",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Portraits zoom in slightly with overlay info on hover."
+  },
+  {
+    "id": 23,
+    "name": "Split Hover Reveal",
+    "industry_fit": "Design Studios",
+    "ai_prompt": "Image splits into halves revealing bio underneath on hover."
+  },
+  {
+    "id": 24,
+    "name": "Monochrome to Color",
+    "industry_fit": "Creative",
+    "ai_prompt": "Black-and-white images transition to color on hover."
+  },
+  {
+    "id": 25,
+    "name": "Team Cards with Video Intro",
+    "industry_fit": "Product Teams",
+    "ai_prompt": "Cards include short autoplay muted video intros."
+  },
+  {
+    "id": 26,
+    "name": "Grid with Pop-out Modal",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Clicking a team member opens modal with full bio."
+  },
+  {
+    "id": 27,
+    "name": "Isometric Avatar Layout",
+    "industry_fit": "Tech",
+    "ai_prompt": "Isometric styled avatars arranged in grid."
+  },
+  {
+    "id": 28,
+    "name": "Minimal List View",
+    "industry_fit": "Consulting",
+    "ai_prompt": "Simple list of names and roles with expandable details."
+  },
+  {
+    "id": 29,
+    "name": "Blur to Focus Cards",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Images start blurred and sharpen on hover."
+  },
+  {
+    "id": 30,
+    "name": "Gradient Border Cards",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with animated gradient borders on hover."
+  },
+  {
+    "id": 31,
+    "name": "Team Network Graph",
+    "industry_fit": "AI, Tech",
+    "ai_prompt": "Nodes representing team members connected visually like a graph."
+  },
+  {
+    "id": 32,
+    "name": "Sticky Scroll Profiles",
+    "industry_fit": "Product Design",
+    "ai_prompt": "Left side sticky list, right side content changes on scroll."
+  },
+  {
+    "id": 33,
+    "name": "Card Flip with Social Links",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Flip cards revealing social icons and contact details."
+  },
+  {
+    "id": 34,
+    "name": "Bold Typography Overlay",
+    "industry_fit": "Creative",
+    "ai_prompt": "Large bold names overlaying images with subtle hover animation."
+  },
+  {
+    "id": 35,
+    "name": "Team Map Layout",
+    "industry_fit": "Global Companies",
+    "ai_prompt": "World map with team members pinned to locations."
+  },
+  {
+    "id": 36,
+    "name": "Hover Slide Info Panel",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Info panel slides in from bottom on hover."
+  },
+  {
+    "id": 37,
+    "name": "Stacked Horizontal Cards",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Wide cards stacked with image left, text right."
+  },
+  {
+    "id": 38,
+    "name": "Animated Role Badges",
+    "industry_fit": "Startups",
+    "ai_prompt": "Role badges animate with subtle motion or color shift."
+  },
+  {
+    "id": 39,
+    "name": "Minimal Dot Hover",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Dots represent members; hover reveals name and image."
+  },
+  {
+    "id": 40,
+    "name": "Layered Depth Profiles",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards layered with shadows that move with cursor."
+  },
+  {
+    "id": 41,
+    "name": "Expandable Grid Cards",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Cards expand to show full bio inline."
+  },
+  {
+    "id": 42,
+    "name": "Sliding Panel Profiles",
+    "industry_fit": "Tech",
+    "ai_prompt": "Profiles slide in from sides on scroll."
+  },
+  {
+    "id": 43,
+    "name": "Minimal Avatar Row",
+    "industry_fit": "Startups",
+    "ai_prompt": "Simple row of avatars with tooltip on hover."
+  },
+  {
+    "id": 44,
+    "name": "Profile Cards with Counters",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Show metrics like years of experience with animated counters."
+  },
+  {
+    "id": 45,
+    "name": "Team Collage Layout",
+    "industry_fit": "Creative",
+    "ai_prompt": "Collage-style overlapping images with hover focus effect."
+  },
+  {
+    "id": 46,
+    "name": "Full Screen Modal Profiles",
+    "industry_fit": "Tech",
+    "ai_prompt": "Click opens full screen profile with detailed info."
+  },
+  {
+    "id": 47,
+    "name": "Profile Cards with Skill Bars",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Include skill progress bars within cards."
+  },
+  {
+    "id": 48,
+    "name": "Animated Background Profiles",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Background animates subtly behind profile cards."
+  },
+  {
+    "id": 49,
+    "name": "Minimal Outline Cards",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Thin border cards with hover fill effect."
+  },
+  {
+    "id": 50,
+    "name": "AI Generated Avatar Grid",
+    "industry_fit": "AI Startups",
+    "ai_prompt": "Use AI-generated avatars with futuristic styling and hover glow effects."
+  }
+]

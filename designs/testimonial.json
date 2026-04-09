@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Classic Testimonial Cards",
+    "industry_fit": "Corporate, SaaS",
+    "ai_prompt": "Grid of cards with customer quote, avatar, name, and role. Subtle shadow and hover elevation."
+  },
+  {
+    "id": 2,
+    "name": "Centered Single Testimonial",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Large centered quote with author below. Minimal design with elegant typography."
+  },
+  {
+    "id": 3,
+    "name": "Carousel Testimonials",
+    "industry_fit": "Startups, Mobile-first",
+    "ai_prompt": "Horizontal carousel with swipe and arrow navigation between testimonials."
+  },
+  {
+    "id": 4,
+    "name": "Video Testimonials Grid",
+    "industry_fit": "Product Companies",
+    "ai_prompt": "Grid of video thumbnails that play testimonials on click."
+  },
+  {
+    "id": 5,
+    "name": "Split Screen Testimonials",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Left side quote, right side image or video of the client."
+  },
+  {
+    "id": 6,
+    "name": "Masonry Testimonial Grid",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Masonry layout with varying card heights for quotes."
+  },
+  {
+    "id": 7,
+    "name": "Glassmorphism Cards",
+    "industry_fit": "Modern Tech",
+    "ai_prompt": "Frosted glass testimonial cards with blur and glow effects."
+  },
+  {
+    "id": 8,
+    "name": "Dark Neon Testimonials",
+    "industry_fit": "Gaming, Cybersecurity",
+    "ai_prompt": "Dark UI with neon glowing quotes and accents."
+  },
+  {
+    "id": 9,
+    "name": "Hover Reveal Details",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards show short quote; full testimonial appears on hover."
+  },
+  {
+    "id": 10,
+    "name": "Full Width Quote Panels",
+    "industry_fit": "Storytelling Brands",
+    "ai_prompt": "Each testimonial spans full width with bold typography and background image."
+  },
+  {
+    "id": 11,
+    "name": "Animated Fade Carousel",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Testimonials fade in/out automatically with smooth transitions."
+  },
+  {
+    "id": 12,
+    "name": "Stacked Cards Scroll",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards stack and transition as user scrolls."
+  },
+  {
+    "id": 13,
+    "name": "Minimal Quote List",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Simple vertical list of quotes with minimal styling."
+  },
+  {
+    "id": 14,
+    "name": "Image Overlay Testimonials",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Quotes overlaid on background images with gradient."
+  },
+  {
+    "id": 15,
+    "name": "Speech Bubble Cards",
+    "industry_fit": "Startups",
+    "ai_prompt": "Testimonials styled as chat bubbles with avatars."
+  },
+  {
+    "id": 16,
+    "name": "3D Flip Testimonial Cards",
+    "industry_fit": "Creative Studios",
+    "ai_prompt": "Cards flip to show full testimonial details."
+  },
+  {
+    "id": 17,
+    "name": "Parallax Testimonials",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Quotes layered over parallax scrolling backgrounds."
+  },
+  {
+    "id": 18,
+    "name": "Horizontal Scroll Cards",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Scrollable row of testimonial cards with snap scrolling."
+  },
+  {
+    "id": 19,
+    "name": "Grid with Modal Popup",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Clicking a testimonial opens full quote in modal."
+  },
+  {
+    "id": 20,
+    "name": "Animated Quote Marks",
+    "industry_fit": "Creative",
+    "ai_prompt": "Large animated quotation marks enhance visual design."
+  },
+  {
+    "id": 21,
+    "name": "Blur to Focus Testimonials",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Cards appear blurred and sharpen on scroll."
+  },
+  {
+    "id": 22,
+    "name": "Video Background Testimonials",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Testimonials displayed over looping background video."
+  },
+  {
+    "id": 23,
+    "name": "Minimal Avatar Row",
+    "industry_fit": "Startups",
+    "ai_prompt": "Row of avatars; clicking reveals testimonial below."
+  },
+  {
+    "id": 24,
+    "name": "Floating Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards float with subtle motion animation."
+  },
+  {
+    "id": 25,
+    "name": "Split Timeline Testimonials",
+    "industry_fit": "Consulting",
+    "ai_prompt": "Testimonials placed along a vertical timeline."
+  },
+  {
+    "id": 26,
+    "name": "Card Stack Flip",
+    "industry_fit": "Creative",
+    "ai_prompt": "Stack of cards flips one by one revealing testimonials."
+  },
+  {
+    "id": 27,
+    "name": "Isometric Testimonial Cards",
+    "industry_fit": "Tech",
+    "ai_prompt": "3D isometric cards with depth effect."
+  },
+  {
+    "id": 28,
+    "name": "Expandable Accordion Testimonials",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Accordion layout with expandable quotes."
+  },
+  {
+    "id": 29,
+    "name": "Gradient Cards",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with colorful gradient backgrounds."
+  },
+  {
+    "id": 30,
+    "name": "Animated Slider with Dots",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Slider with pagination dots and smooth transitions."
+  },
+  {
+    "id": 31,
+    "name": "Full Screen Testimonial Slides",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Each testimonial fills the viewport with bold visuals."
+  },
+  {
+    "id": 32,
+    "name": "Minimal Inline Testimonials",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Testimonials embedded within content sections."
+  },
+  {
+    "id": 33,
+    "name": "Hover Zoom Cards",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Cards zoom slightly with overlay text appearing."
+  },
+  {
+    "id": 34,
+    "name": "Split Cards with Image Reveal",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Image slides in revealing testimonial text."
+  },
+  {
+    "id": 35,
+    "name": "Animated Underline Quotes",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Underline animates beneath quotes on hover."
+  },
+  {
+    "id": 36,
+    "name": "Layered Depth Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards layered with shadows reacting to cursor."
+  },
+  {
+    "id": 37,
+    "name": "Chat Conversation Style",
+    "industry_fit": "AI, SaaS",
+    "ai_prompt": "Testimonials styled as chat conversations."
+  },
+  {
+    "id": 38,
+    "name": "Minimal Outline Cards",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Thin border cards with hover fill effect."
+  },
+  {
+    "id": 39,
+    "name": "Carousel with Thumbnails",
+    "industry_fit": "Product Companies",
+    "ai_prompt": "Main testimonial with thumbnail navigation below."
+  },
+  {
+    "id": 40,
+    "name": "Animated Background Shapes",
+    "industry_fit": "Creative",
+    "ai_prompt": "Abstract shapes animate behind testimonials."
+  },
+  {
+    "id": 41,
+    "name": "Profile Card Testimonials",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Combine testimonial with profile card layout."
+  },
+  {
+    "id": 42,
+    "name": "Grid with Ratings Stars",
+    "industry_fit": "E-commerce",
+    "ai_prompt": "Include star ratings alongside testimonials."
+  },
+  {
+    "id": 43,
+    "name": "Hover Glow Cards",
+    "industry_fit": "Gaming",
+    "ai_prompt": "Cards glow with animated light effects on hover."
+  },
+  {
+    "id": 44,
+    "name": "Split Background Testimonials",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background split into sections each holding a testimonial."
+  },
+  {
+    "id": 45,
+    "name": "Animated Quote Carousel",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Quotes animate in with sliding transitions."
+  },
+  {
+    "id": 46,
+    "name": "Compact Badge Testimonials",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Small compact testimonial badges in grid."
+  },
+  {
+    "id": 47,
+    "name": "Image Collage Testimonials",
+    "industry_fit": "Creative",
+    "ai_prompt": "Collage of images with overlay quotes."
+  },
+  {
+    "id": 48,
+    "name": "Sticky Scroll Testimonials",
+    "industry_fit": "Product Design",
+    "ai_prompt": "Testimonials stay sticky while content scrolls."
+  },
+  {
+    "id": 49,
+    "name": "Minimal Centered Slider",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Centered slider with smooth transitions and minimal UI."
+  },
+  {
+    "id": 50,
+    "name": "AI Generated Voice Testimonials",
+    "industry_fit": "AI Platforms",
+    "ai_prompt": "Include audio playback with waveform visualization for testimonials."
+  }
+]

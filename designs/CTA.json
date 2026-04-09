@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Centered Bold CTA",
+    "industry_fit": "SaaS, Startups",
+    "ai_prompt": "Large centered headline with subtext and a prominent CTA button. Use bold typography and strong contrast."
+  },
+  {
+    "id": 2,
+    "name": "Split Screen CTA",
+    "industry_fit": "Tech Companies",
+    "ai_prompt": "Left side text and CTA button, right side illustration or image."
+  },
+  {
+    "id": 3,
+    "name": "Full Width Gradient CTA",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Full width section with vibrant gradient background and centered CTA."
+  },
+  {
+    "id": 4,
+    "name": "Minimal Inline CTA",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Simple text with subtle CTA link styled as underline."
+  },
+  {
+    "id": 5,
+    "name": "Card Style CTA",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Centered card with shadow containing headline and CTA button."
+  },
+  {
+    "id": 6,
+    "name": "Glassmorphism CTA",
+    "industry_fit": "Modern Tech",
+    "ai_prompt": "Frosted glass panel with blur effect and glowing CTA button."
+  },
+  {
+    "id": 7,
+    "name": "Dark Neon CTA",
+    "industry_fit": "Gaming, Cybersecurity",
+    "ai_prompt": "Dark background with neon glowing CTA button and text."
+  },
+  {
+    "id": 8,
+    "name": "Background Image Overlay CTA",
+    "industry_fit": "Marketing",
+    "ai_prompt": "CTA over full background image with dark gradient overlay."
+  },
+  {
+    "id": 9,
+    "name": "Parallax CTA Section",
+    "industry_fit": "Creative",
+    "ai_prompt": "CTA layered over parallax scrolling background."
+  },
+  {
+    "id": 10,
+    "name": "Animated Gradient Button CTA",
+    "industry_fit": "Startups",
+    "ai_prompt": "CTA button with animated gradient hover effect."
+  },
+  {
+    "id": 11,
+    "name": "Split CTA Options",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Two CTA buttons side by side for different actions like 'Start Free' and 'Book Demo'."
+  },
+  {
+    "id": 12,
+    "name": "Floating CTA Box",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Floating card with CTA that overlaps previous section."
+  },
+  {
+    "id": 13,
+    "name": "Sticky Bottom CTA",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "CTA bar fixed at bottom of screen with prominent button."
+  },
+  {
+    "id": 14,
+    "name": "Minimal Outline CTA",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Outline button with hover fill animation."
+  },
+  {
+    "id": 15,
+    "name": "Full Screen CTA",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "CTA fills entire viewport with bold typography and centered button."
+  },
+  {
+    "id": 16,
+    "name": "Split Background CTA",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background split into two colors with centered CTA."
+  },
+  {
+    "id": 17,
+    "name": "Animated Text CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "Headline text animates into view before CTA button appears."
+  },
+  {
+    "id": 18,
+    "name": "CTA with Countdown Timer",
+    "industry_fit": "E-commerce",
+    "ai_prompt": "Include countdown timer to create urgency."
+  },
+  {
+    "id": 19,
+    "name": "CTA with Input Field",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Include email input field with CTA button for signup."
+  },
+  {
+    "id": 20,
+    "name": "3D Button CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "CTA button with 3D hover effect and depth."
+  },
+  {
+    "id": 21,
+    "name": "Hover Expand CTA",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Button expands in width on hover revealing more text."
+  },
+  {
+    "id": 22,
+    "name": "Glow Pulse CTA",
+    "industry_fit": "Gaming",
+    "ai_prompt": "CTA button pulses with glowing animation."
+  },
+  {
+    "id": 23,
+    "name": "Icon Button CTA",
+    "industry_fit": "Startups",
+    "ai_prompt": "CTA button with icon that animates on hover."
+  },
+  {
+    "id": 24,
+    "name": "Card Stack CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "Stacked cards with CTA emerging on top."
+  },
+  {
+    "id": 25,
+    "name": "Blur Background CTA",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Blurred background behind CTA content."
+  },
+  {
+    "id": 26,
+    "name": "Split Text CTA",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Headline split across lines with CTA below."
+  },
+  {
+    "id": 27,
+    "name": "Animated Underline CTA",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Underline animates under CTA text on hover."
+  },
+  {
+    "id": 28,
+    "name": "CTA with Testimonials",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Include small testimonial snippet above CTA."
+  },
+  {
+    "id": 29,
+    "name": "Wave Background CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "Animated wave background behind CTA."
+  },
+  {
+    "id": 30,
+    "name": "Masonry CTA Cards",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Multiple CTA cards in masonry layout."
+  },
+  {
+    "id": 31,
+    "name": "Centered Minimal Button",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Single centered button with minimal text."
+  },
+  {
+    "id": 32,
+    "name": "Animated Border CTA",
+    "industry_fit": "Startups",
+    "ai_prompt": "Button with animated border effect."
+  },
+  {
+    "id": 33,
+    "name": "Split Image CTA",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Half image, half CTA content layout."
+  },
+  {
+    "id": 34,
+    "name": "Floating Action CTA",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Floating action button with expandable options."
+  },
+  {
+    "id": 35,
+    "name": "CTA with Stats",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Include key stats above CTA to build trust."
+  },
+  {
+    "id": 36,
+    "name": "Layered Depth CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "CTA elements layered with depth and shadow."
+  },
+  {
+    "id": 37,
+    "name": "Interactive Hover CTA",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Button reacts to cursor movement with subtle animation."
+  },
+  {
+    "id": 38,
+    "name": "CTA Slider Section",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "CTA appears at end of slider with transition."
+  },
+  {
+    "id": 39,
+    "name": "Full Width Image CTA",
+    "industry_fit": "Agencies",
+    "ai_prompt": "CTA placed over full width image background."
+  },
+  {
+    "id": 40,
+    "name": "Compact Inline CTA",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Small inline CTA integrated within content."
+  },
+  {
+    "id": 41,
+    "name": "Expandable CTA Panel",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Panel expands on click revealing CTA details."
+  },
+  {
+    "id": 42,
+    "name": "Neumorphism CTA",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Soft shadow UI with neumorphic button design."
+  },
+  {
+    "id": 43,
+    "name": "CTA with Video Background",
+    "industry_fit": "Creative",
+    "ai_prompt": "Looping video background behind CTA content."
+  },
+  {
+    "id": 44,
+    "name": "Gradient Text CTA",
+    "industry_fit": "Startups",
+    "ai_prompt": "Headline text uses gradient fill with CTA below."
+  },
+  {
+    "id": 45,
+    "name": "CTA with Progress Indicator",
+    "industry_fit": "Product Tools",
+    "ai_prompt": "Show progress or steps before CTA action."
+  },
+  {
+    "id": 46,
+    "name": "Split CTA Cards",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Two or more cards each with different CTA."
+  },
+  {
+    "id": 47,
+    "name": "Animated Shape Background CTA",
+    "industry_fit": "Creative",
+    "ai_prompt": "Abstract animated shapes behind CTA."
+  },
+  {
+    "id": 48,
+    "name": "Full Screen Modal CTA",
+    "industry_fit": "Tech",
+    "ai_prompt": "CTA triggers full screen modal interaction."
+  },
+  {
+    "id": 49,
+    "name": "Minimal Link CTA",
+    "industry_fit": "Luxury",
+    "ai_prompt": "CTA as simple text link with hover animation."
+  },
+  {
+    "id": 50,
+    "name": "AI Personalized CTA",
+    "industry_fit": "AI Platforms",
+    "ai_prompt": "CTA text dynamically changes based on user behavior or input."
+  }
+]

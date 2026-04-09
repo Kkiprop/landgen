@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "The Hover Reveal Card",
+    "industry_fit": "Creative Agencies, Digital Marketing",
+    "ai_prompt": "Grid of cards with solid background colors. On hover, the background image fades in and the text shifts upward to reveal a 'Learn More' button. Use CSS transitions (0.3s)."
+  },
+  {
+    "id": 2,
+    "name": "Vertical Timeline Flow",
+    "industry_fit": "Consulting, SaaS",
+    "ai_prompt": "A vertical timeline with numbered steps connected by a line. Each step animates into view on scroll with fade and slide-up effect."
+  },
+  {
+    "id": 3,
+    "name": "Horizontal Step Slider",
+    "industry_fit": "Startups, Product Teams",
+    "ai_prompt": "Horizontally scrollable steps with icons and titles. Include arrow navigation and snapping behavior for smooth transitions."
+  },
+  {
+    "id": 4,
+    "name": "Split Screen Process",
+    "industry_fit": "Tech Companies, Agencies",
+    "ai_prompt": "Left side shows text steps, right side displays dynamic visuals that change as user hovers or scrolls through each step."
+  },
+  {
+    "id": 5,
+    "name": "Interactive Tabs Workflow",
+    "industry_fit": "SaaS, Platforms",
+    "ai_prompt": "Tabbed interface where each tab represents a step. Clicking a tab updates content with smooth fade animation."
+  },
+  {
+    "id": 6,
+    "name": "Accordion Steps",
+    "industry_fit": "Corporate, Consulting",
+    "ai_prompt": "Expandable accordion sections for each step. Only one open at a time, with smooth height transition."
+  },
+  {
+    "id": 7,
+    "name": "Circular Process Diagram",
+    "industry_fit": "Engineering, Healthcare",
+    "ai_prompt": "Steps arranged in a circular layout around a central icon. Hover highlights each step with connecting lines."
+  },
+  {
+    "id": 8,
+    "name": "Minimal Numbered Grid",
+    "industry_fit": "Modern SaaS, Startups",
+    "ai_prompt": "Clean grid layout with large step numbers, short descriptions, and subtle hover elevation."
+  },
+  {
+    "id": 9,
+    "name": "Icon Path Journey",
+    "industry_fit": "Logistics, Travel",
+    "ai_prompt": "Curved path line connecting icons representing each step. Animate path drawing on scroll."
+  },
+  {
+    "id": 10,
+    "name": "Scroll Story Sections",
+    "industry_fit": "Storytelling Brands",
+    "ai_prompt": "Full-width sections for each step with parallax backgrounds and fade-in text as user scrolls."
+  },
+  {
+    "id": 11,
+    "name": "3D Flip Cards",
+    "industry_fit": "Creative Studios",
+    "ai_prompt": "Cards flip in 3D on hover to reveal detailed descriptions of each step."
+  },
+  {
+    "id": 12,
+    "name": "Stepper Progress Bar",
+    "industry_fit": "Fintech, SaaS",
+    "ai_prompt": "Horizontal progress bar with clickable steps. Active step highlights and updates content below."
+  },
+  {
+    "id": 13,
+    "name": "Side-by-Side Comparison Steps",
+    "industry_fit": "Consulting, B2B",
+    "ai_prompt": "Each step has two columns: 'Before' and 'After'. Visual comparison for each stage."
+  },
+  {
+    "id": 14,
+    "name": "Animated Line Connectors",
+    "industry_fit": "Tech, Engineering",
+    "ai_prompt": "Steps connected by animated SVG lines that draw themselves on scroll."
+  },
+  {
+    "id": 15,
+    "name": "Glassmorphism Cards",
+    "industry_fit": "Modern Tech, AI",
+    "ai_prompt": "Frosted glass cards with blur background and subtle glow effects. Hover adds depth."
+  },
+  {
+    "id": 16,
+    "name": "Dark Mode Neon Steps",
+    "industry_fit": "Cybersecurity, Gaming",
+    "ai_prompt": "Dark background with neon glowing outlines for each step. Hover intensifies glow."
+  },
+  {
+    "id": 17,
+    "name": "Sticky Scroll Steps",
+    "industry_fit": "Product Design",
+    "ai_prompt": "Left column stays sticky while right column scrolls through steps with animations."
+  },
+  {
+    "id": 18,
+    "name": "Image Overlay Cards",
+    "industry_fit": "Marketing, Agencies",
+    "ai_prompt": "Cards with background images and gradient overlays. Text fades in on hover."
+  },
+  {
+    "id": 19,
+    "name": "Micro-Animation Icons",
+    "industry_fit": "Startups",
+    "ai_prompt": "Each step includes animated icons (Lottie or SVG) that loop subtly."
+  },
+  {
+    "id": 20,
+    "name": "Stacked Cards Scroll",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Cards stack vertically and peel away one by one as user scrolls."
+  },
+  {
+    "id": 21,
+    "name": "Timeline with Milestones",
+    "industry_fit": "Construction, Engineering",
+    "ai_prompt": "Timeline with milestone markers and date labels, each expanding on hover."
+  },
+  {
+    "id": 22,
+    "name": "Isometric Illustration Flow",
+    "industry_fit": "Tech, SaaS",
+    "ai_prompt": "Isometric illustrations representing each step, connected visually."
+  },
+  {
+    "id": 23,
+    "name": "Card Carousel",
+    "industry_fit": "Mobile-first Brands",
+    "ai_prompt": "Swipeable card carousel with pagination dots and smooth transitions."
+  },
+  {
+    "id": 24,
+    "name": "Split Timeline Cards",
+    "industry_fit": "Consulting",
+    "ai_prompt": "Alternating left-right cards along a vertical center line."
+  },
+  {
+    "id": 25,
+    "name": "Floating Cards Layout",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards float with slight movement using CSS animations."
+  },
+  {
+    "id": 26,
+    "name": "Numbered Blocks with Progress Fill",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Blocks fill with color as user scrolls through steps."
+  },
+  {
+    "id": 27,
+    "name": "Step Cards with Video Preview",
+    "industry_fit": "Product Companies",
+    "ai_prompt": "Each card includes a small autoplay muted video demonstrating the step."
+  },
+  {
+    "id": 28,
+    "name": "Minimal Dot Navigation",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Dots represent steps; clicking each updates main content."
+  },
+  {
+    "id": 29,
+    "name": "Full Width Panels",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Each step takes full viewport width with bold typography."
+  },
+  {
+    "id": 30,
+    "name": "Blur Background Transition",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background image changes with blur transition between steps."
+  },
+  {
+    "id": 31,
+    "name": "Gradient Cards",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with vibrant gradient backgrounds and hover scaling."
+  },
+  {
+    "id": 32,
+    "name": "Timeline Slider",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Timeline with draggable slider to explore steps."
+  },
+  {
+    "id": 33,
+    "name": "Expandable Grid",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Grid items expand to full width when clicked."
+  },
+  {
+    "id": 34,
+    "name": "Layered Depth Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards layered with depth and shadows that move on hover."
+  },
+  {
+    "id": 35,
+    "name": "Parallax Step Cards",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Cards move at different speeds during scroll."
+  },
+  {
+    "id": 36,
+    "name": "Animated SVG Workflow",
+    "industry_fit": "Tech",
+    "ai_prompt": "Custom SVG workflow diagram animates paths between steps."
+  },
+  {
+    "id": 37,
+    "name": "Checklist Style Steps",
+    "industry_fit": "Productivity Tools",
+    "ai_prompt": "Checklist UI with checkmarks appearing as steps are completed."
+  },
+  {
+    "id": 38,
+    "name": "Chat Conversation Flow",
+    "industry_fit": "AI, SaaS",
+    "ai_prompt": "Steps displayed as chat bubbles simulating conversation."
+  },
+  {
+    "id": 39,
+    "name": "Card Stack Flip",
+    "industry_fit": "Creative",
+    "ai_prompt": "Stack of cards flips one by one to reveal steps."
+  },
+  {
+    "id": 40,
+    "name": "Vertical Stepper with Icons",
+    "industry_fit": "Enterprise",
+    "ai_prompt": "Vertical list with icons and connecting line highlighting active step."
+  },
+  {
+    "id": 41,
+    "name": "Hover Zoom Tiles",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Tiles zoom in slightly with overlay text appearing."
+  },
+  {
+    "id": 42,
+    "name": "Multi-column Process Grid",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Multi-column layout with equal spacing and structured hierarchy."
+  },
+  {
+    "id": 43,
+    "name": "Step Cards with Counters",
+    "industry_fit": "Startups",
+    "ai_prompt": "Numbers animate counting up when section is visible."
+  },
+  {
+    "id": 44,
+    "name": "Minimal Text Steps",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Large typography with minimal supporting text and lots of whitespace."
+  },
+  {
+    "id": 45,
+    "name": "Animated Progress Circles",
+    "industry_fit": "Tech",
+    "ai_prompt": "Circular progress indicators fill as user scrolls through steps."
+  },
+  {
+    "id": 46,
+    "name": "Masonry Layout Steps",
+    "industry_fit": "Creative",
+    "ai_prompt": "Masonry grid layout with varying card heights."
+  },
+  {
+    "id": 47,
+    "name": "Split Cards with Image Reveal",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Half image, half text cards with image sliding in on hover."
+  },
+  {
+    "id": 48,
+    "name": "Animated Underline Steps",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Text steps with animated underline growing on hover."
+  },
+  {
+    "id": 49,
+    "name": "Stacked Timeline Cards",
+    "industry_fit": "Consulting",
+    "ai_prompt": "Cards stacked along a vertical timeline with depth effect."
+  },
+  {
+    "id": 50,
+    "name": "AI Flow Diagram",
+    "industry_fit": "AI, Tech",
+    "ai_prompt": "Node-based flow diagram with connected steps and hover highlights."
+  }
+]

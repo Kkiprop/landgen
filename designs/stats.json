@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "name": "Animated Counter Grid",
+    "industry_fit": "SaaS, Startups",
+    "ai_prompt": "Grid of statistic cards with numbers counting up on scroll using smooth easing animations."
+  },
+  {
+    "id": 2,
+    "name": "Minimal Big Numbers",
+    "industry_fit": "Luxury Brands",
+    "ai_prompt": "Large bold typography displaying key stats with minimal labels and lots of whitespace."
+  },
+  {
+    "id": 3,
+    "name": "Icon + Counter Cards",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Each stat includes an icon above a number and label. Hover adds subtle elevation."
+  },
+  {
+    "id": 4,
+    "name": "Progress Bar Stats",
+    "industry_fit": "Productivity Tools",
+    "ai_prompt": "Horizontal progress bars fill to represent percentages with animated transitions."
+  },
+  {
+    "id": 5,
+    "name": "Circular Progress Indicators",
+    "industry_fit": "Tech, SaaS",
+    "ai_prompt": "Circular charts animate from 0 to value with percentage labels in center."
+  },
+  {
+    "id": 6,
+    "name": "Split Screen Stats",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Left side text, right side large animated numbers or charts."
+  },
+  {
+    "id": 7,
+    "name": "Parallax Stats Section",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Stats layered over parallax background image with fade-in animation."
+  },
+  {
+    "id": 8,
+    "name": "Glassmorphism Stat Cards",
+    "industry_fit": "AI, Tech",
+    "ai_prompt": "Frosted glass cards with blur and glowing edges displaying key metrics."
+  },
+  {
+    "id": 9,
+    "name": "Dark Neon Stats",
+    "industry_fit": "Gaming, Cybersecurity",
+    "ai_prompt": "Dark UI with neon glowing numbers and animated highlights."
+  },
+  {
+    "id": 10,
+    "name": "Vertical Timeline Stats",
+    "industry_fit": "Startups",
+    "ai_prompt": "Stats displayed along a vertical timeline showing growth milestones."
+  },
+  {
+    "id": 11,
+    "name": "Horizontal Scroll Stats",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Scrollable row of stat cards with snap scrolling behavior."
+  },
+  {
+    "id": 12,
+    "name": "Animated SVG Charts",
+    "industry_fit": "Analytics Platforms",
+    "ai_prompt": "Custom SVG charts animate drawing lines and bars on scroll."
+  },
+  {
+    "id": 13,
+    "name": "Gradient Background Stats",
+    "industry_fit": "Startups",
+    "ai_prompt": "Cards with vibrant gradient backgrounds and white text."
+  },
+  {
+    "id": 14,
+    "name": "Hover Flip Stats",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Cards flip on hover to show detailed explanation of the stat."
+  },
+  {
+    "id": 15,
+    "name": "Number Highlight Strip",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Full-width strip with evenly spaced stats and subtle separators."
+  },
+  {
+    "id": 16,
+    "name": "Blur to Focus Stats",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Stats appear blurred and sharpen as user scrolls into view."
+  },
+  {
+    "id": 17,
+    "name": "Stacked Card Stats",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards stacked with slight rotation that straighten on hover."
+  },
+  {
+    "id": 18,
+    "name": "Split Cards with Icons",
+    "industry_fit": "Tech",
+    "ai_prompt": "Half icon, half stat number with vertical divider."
+  },
+  {
+    "id": 19,
+    "name": "Animated Underline Numbers",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Numbers with animated underline growing on load."
+  },
+  {
+    "id": 20,
+    "name": "Masonry Stats Grid",
+    "industry_fit": "Creative Agencies",
+    "ai_prompt": "Masonry layout with varying stat card sizes."
+  },
+  {
+    "id": 21,
+    "name": "Full Screen Stat Panels",
+    "industry_fit": "Storytelling",
+    "ai_prompt": "Each stat takes full viewport height with dramatic typography."
+  },
+  {
+    "id": 22,
+    "name": "Interactive Tooltip Stats",
+    "industry_fit": "Analytics",
+    "ai_prompt": "Hovering over stats reveals detailed tooltip explanations."
+  },
+  {
+    "id": 23,
+    "name": "Isometric Data Blocks",
+    "industry_fit": "Tech",
+    "ai_prompt": "3D isometric blocks representing different metrics."
+  },
+  {
+    "id": 24,
+    "name": "Floating Stats Cards",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards float gently with CSS animations."
+  },
+  {
+    "id": 25,
+    "name": "Animated Counter with Icons",
+    "industry_fit": "Startups",
+    "ai_prompt": "Numbers count up with accompanying animated icons."
+  },
+  {
+    "id": 26,
+    "name": "Split Timeline Stats",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Alternating left-right stats along a central timeline."
+  },
+  {
+    "id": 27,
+    "name": "Card Carousel Stats",
+    "industry_fit": "Mobile-first",
+    "ai_prompt": "Swipeable stat cards with pagination dots."
+  },
+  {
+    "id": 28,
+    "name": "Minimal Inline Stats",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Inline stats embedded within text content."
+  },
+  {
+    "id": 29,
+    "name": "Background Image Overlay Stats",
+    "industry_fit": "Marketing",
+    "ai_prompt": "Stats overlaid on image with dark gradient overlay."
+  },
+  {
+    "id": 30,
+    "name": "Animated Number Ticker",
+    "industry_fit": "Finance",
+    "ai_prompt": "Numbers animate like a ticker rolling into final value."
+  },
+  {
+    "id": 31,
+    "name": "Progress Circle Grid",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Grid of circular progress indicators with labels."
+  },
+  {
+    "id": 32,
+    "name": "Sticky Scroll Stats",
+    "industry_fit": "Product Design",
+    "ai_prompt": "Stats remain sticky while descriptions scroll beside them."
+  },
+  {
+    "id": 33,
+    "name": "Outlined Minimal Cards",
+    "industry_fit": "Modern UI",
+    "ai_prompt": "Thin border cards with hover fill animation."
+  },
+  {
+    "id": 34,
+    "name": "Layered Depth Stats",
+    "industry_fit": "Creative",
+    "ai_prompt": "Cards layered with shadows that respond to cursor movement."
+  },
+  {
+    "id": 35,
+    "name": "Animated Gradient Numbers",
+    "industry_fit": "Startups",
+    "ai_prompt": "Numbers filled with animated gradient transitions."
+  },
+  {
+    "id": 36,
+    "name": "Wave Animation Stats",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Wave animation flows beneath stats as background."
+  },
+  {
+    "id": 37,
+    "name": "Expandable Stat Cards",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Cards expand on click to reveal more data."
+  },
+  {
+    "id": 38,
+    "name": "Split Background Stats",
+    "industry_fit": "Tech",
+    "ai_prompt": "Background split into sections each containing a stat."
+  },
+  {
+    "id": 39,
+    "name": "Animated Dot Indicators",
+    "industry_fit": "Analytics",
+    "ai_prompt": "Dots fill up or animate to represent values."
+  },
+  {
+    "id": 40,
+    "name": "Card Flip Percentage Stats",
+    "industry_fit": "Agencies",
+    "ai_prompt": "Flip cards showing percentage stats and details."
+  },
+  {
+    "id": 41,
+    "name": "Minimal Vertical Stack",
+    "industry_fit": "Luxury",
+    "ai_prompt": "Vertically stacked stats with elegant spacing."
+  },
+  {
+    "id": 42,
+    "name": "Animated Bar Chart",
+    "industry_fit": "Analytics",
+    "ai_prompt": "Bars grow upward to represent data values."
+  },
+  {
+    "id": 43,
+    "name": "Hover Glow Stats",
+    "industry_fit": "Gaming",
+    "ai_prompt": "Cards glow on hover with animated light effects."
+  },
+  {
+    "id": 44,
+    "name": "Split Icon + Number Blocks",
+    "industry_fit": "Corporate",
+    "ai_prompt": "Icon on one side, number on the other with divider."
+  },
+  {
+    "id": 45,
+    "name": "Animated Count with Delay",
+    "industry_fit": "Startups",
+    "ai_prompt": "Stats animate sequentially with staggered delays."
+  },
+  {
+    "id": 46,
+    "name": "Full Width Gradient Strip",
+    "industry_fit": "Modern Brands",
+    "ai_prompt": "Full width gradient background with centered stats."
+  },
+  {
+    "id": 47,
+    "name": "Interactive Slider Stats",
+    "industry_fit": "Product Companies",
+    "ai_prompt": "Slider allows user to explore different stat values."
+  },
+  {
+    "id": 48,
+    "name": "Animated Background Shapes",
+    "industry_fit": "Creative",
+    "ai_prompt": "Abstract shapes animate behind stat cards."
+  },
+  {
+    "id": 49,
+    "name": "Compact Badge Stats",
+    "industry_fit": "SaaS",
+    "ai_prompt": "Small badge-like stats arranged in grid."
+  },
+  {
+    "id": 50,
+    "name": "AI Data Visualization Grid",
+    "industry_fit": "AI, Data Platforms",
+    "ai_prompt": "Combine charts, counters, and graphs in a modular grid layout."
+  }
+]

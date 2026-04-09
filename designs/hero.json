@@ -1,0 +1,604 @@
+{
+  "hero_designs": [
+    {
+      "id": 1,
+      "name": "The Floating 3D Stage",
+      "industry_fit": "SaaS, Consumer Tech",
+      "ai_prompt": "Split-layout. Left: Bold H1 gradient text. Right: Floating 3D product PNG with CSS float animation. Background: Subtle mesh gradient."
+    },
+    {
+      "id": 2,
+      "name": "The Interactive Bento Grid",
+      "industry_fit": "Portfolios, Agencies",
+      "ai_prompt": "Bento-grid layout. Large headline card. Smaller cards with live counters and mini-charts. Border-radius: 24px, glassmorphism borders."
+    },
+    {
+      "id": 3,
+      "name": "Neon Dark Mode",
+      "industry_fit": "Gaming, Cyber-security",
+      "ai_prompt": "Dark theme (bg-black). Neon blue outer glow on text. Two blurred moving background orbs. Glassmorphism CTA button."
+    },
+    {
+      "id": 4,
+      "name": "Typographic Heavyweight",
+      "industry_fit": "Editorial, Fashion",
+      "ai_prompt": "Minimalist center-aligned. Oversized Serif H1 (96px). Marquee scrolling banner at top. High-contrast Black & White."
+    },
+    {
+      "id": 5,
+      "name": "Layered Parallax Scroll",
+      "industry_fit": "Real Estate, Travel",
+      "ai_prompt": "Full-height. Three overlapping images on right moving at different speeds. Left side text sticky on scroll."
+    },
+    {
+      "id": 6,
+      "name": "Search-First Portal",
+      "industry_fit": "E-commerce, Job Boards",
+      "ai_prompt": "Center-aligned large search bar. Background: High-res blurred lifestyle photo with 40% dark overlay."
+    },
+    {
+      "id": 7,
+      "name": "Video Masking Text",
+      "industry_fit": "Production, Creative",
+      "ai_prompt": "Huge H1 text with background-clip: text revealing auto-playing video inside letters. Matte black background."
+    },
+    {
+      "id": 8,
+      "name": "Geometric Tech Wave",
+      "industry_fit": "Fintech, Web3",
+      "ai_prompt": "White background, SVG wave at bottom. Right: Code snippet window with syntax highlighting. Left: Sans-serif typography."
+    },
+    {
+      "id": 9,
+      "name": "Digital Card Stack",
+      "industry_fit": "EdTech, Mobile Apps",
+      "ai_prompt": "Centered layout. One primary card with text. Two 'ghost cards' offset behind it. Pastel background, soft shadows."
+    },
+    {
+      "id": 10,
+      "name": "Dual-Tone Diagonal",
+      "industry_fit": "Fitness, Sports",
+      "ai_prompt": "Diagonal clip-path layout. Top-left orange, bottom-right navy. CTA button at diagonal intersection."
+    },
+    {
+      "id": 11,
+      "name": "Minimalist Sidebar Hero",
+      "industry_fit": "Consulting, Law",
+      "ai_prompt": "Vertical nav left. Right: Hero content with centered high-end photography and minimal typography."
+    },
+    {
+      "id": 12,
+      "name": "Infinite Horizontal Carousel",
+      "industry_fit": "Photography, Design",
+      "ai_prompt": "Auto-scrolling horizontal strip of images as background. Centered white box for text content."
+    },
+    {
+      "id": 13,
+      "name": "The Blueprint Grid",
+      "industry_fit": "SaaS, DevTools",
+      "ai_prompt": "Background: Gray grid lines. Headline in terminal font. Secondary text as code comments."
+    },
+    {
+      "id": 14,
+      "name": "Split Image Comparison",
+      "industry_fit": "Beauty, Photo Editing",
+      "ai_prompt": "Before/After slider hero. Interactive center handle reveals 'After' image. Centered overlay text."
+    },
+    {
+      "id": 15,
+      "name": "The Product Blueprint",
+      "industry_fit": "Manufacturing, IoT",
+      "ai_prompt": "Technical drawing of product on right. Left: Industrial typography with technical spec side-text."
+    },
+    {
+      "id": 16,
+      "name": "Gradient Fluid Blob",
+      "industry_fit": "Startups, Apps",
+      "ai_prompt": "Large animated SVG fluid shape background. Center-aligned content with high-contrast primary button."
+    },
+    {
+      "id": 17,
+      "name": "The Stat-Heavy Hero",
+      "industry_fit": "Logistics, Non-Profit",
+      "ai_prompt": "Centered H1. Underneath, three large animated counters for data stats. Bottom-centered CTA."
+    },
+    {
+      "id": 18,
+      "name": "The Magazine Feature",
+      "industry_fit": "Blogs, Journals",
+      "ai_prompt": "Oversized image left. Top-right headline. Bottom-right subtext. Structured editorial magazine feel."
+    },
+    {
+      "id": 19,
+      "name": "The Floating Dashboard",
+      "industry_fit": "B2B SaaS, Analytics",
+      "ai_prompt": "Dark mode. Perspective-skewed dashboard mockup floating right. Radar pulse animations on UI nodes."
+    },
+    {
+      "id": 20,
+      "name": "Monochromatic Brutalism",
+      "industry_fit": "Fashion, Music",
+      "ai_prompt": "4px hard black borders. Stark yellow/black palette. Vertical text and boxy buttons."
+    },
+    {
+      "id": 21,
+      "name": "The Organic Flow",
+      "industry_fit": "Wellness, Food",
+      "ai_prompt": "Background: Soft leaf/organic SVG shapes. Earthy palette (#FDF5E6). Soft rounded buttons, Serif fonts."
+    },
+    {
+      "id": 22,
+      "name": "Split Video & Text",
+      "industry_fit": "E-Learning, Coaching",
+      "ai_prompt": "Left: Auto-playing muted video with rounded corners. Right: Benefit-driven text and signup form."
+    },
+    {
+      "id": 23,
+      "name": "The Testimonial Hero",
+      "industry_fit": "Freelance, Consulting",
+      "ai_prompt": "Background: Large high-opacity client quote. CTA: 'Work With Me' bottom-left."
+    },
+    {
+      "id": 24,
+      "name": "The Cursor Follower",
+      "industry_fit": "Creative Agencies",
+      "ai_prompt": "Black background. Large circle cursor mask reveals colorful image underneath as user moves mouse."
+    },
+    {
+      "id": 25,
+      "name": "Hero Slider with Tabs",
+      "industry_fit": "Enterprise",
+      "ai_prompt": "Top: 3-4 clickable tabs (e.g., 'Personal', 'Business'). Content transitions on tab click."
+    },
+    {
+      "id": 26,
+      "name": "Glassmorphism Sidebar",
+      "industry_fit": "Fintech, Crypto",
+      "ai_prompt": "Vibrant gradient background. Frosted glass sidebar right containing login/signup. Headline on left."
+    },
+    {
+      "id": 27,
+      "name": "The Floating App Store",
+      "industry_fit": "Mobile Apps",
+      "ai_prompt": "Centered phone mockup. Floating 'App Store' badges orbiting the device."
+    },
+    {
+      "id": 28,
+      "name": "Hero with Map Integration",
+      "industry_fit": "Travel, Logistics",
+      "ai_prompt": "Background: Interactive dark-skinned map. Centered overlay card with search/CTA."
+    },
+    {
+      "id": 29,
+      "name": "Retro Pixel Art",
+      "industry_fit": "Gaming",
+      "ai_prompt": "Pixelated background/font. 8-bit color palette. CTA button 'Start Game' with pixel border."
+    },
+    {
+      "id": 30,
+      "name": "White-Space Master",
+      "industry_fit": "Architecture, Portfolio",
+      "ai_prompt": "Massive white space. Tiny centered text. Single framed image appearing only on scroll."
+    },
+    {
+      "id": 31,
+      "name": "Animated Infographic",
+      "industry_fit": "Sustainability, Health",
+      "ai_prompt": "Animated SVG flowchart builds on load. Text integrated into chart nodes."
+    },
+    {
+      "id": 32,
+      "name": "Hero Gallery Wall",
+      "industry_fit": "Art, Photography",
+      "ai_prompt": "Masonry grid of various sized images. Headlines centered and semi-transparent over grid."
+    },
+    {
+      "id": 33,
+      "name": "Coding Terminal Hero",
+      "industry_fit": "DevTools",
+      "ai_prompt": "Full terminal UI. Typing animation explains product as if writing code."
+    },
+    {
+      "id": 34,
+      "name": "Social Proof Pillar",
+      "industry_fit": "E-commerce, B2B",
+      "ai_prompt": "Headline top. Below CTA, row of 10+ grayscale company logos. 'Used by 500+ teams'."
+    },
+    {
+      "id": 35,
+      "name": "Product X-Ray",
+      "industry_fit": "Hardware, High-Tech",
+      "ai_prompt": "Product photo right. On hover, image swaps to 'internal' component x-ray view."
+    },
+    {
+      "id": 36,
+      "name": "Vertical Text Hero",
+      "industry_fit": "Fashion",
+      "ai_prompt": "Large vertical text far left. Main headline center. Minimalist and unconventional."
+    },
+    {
+      "id": 37,
+      "name": "Multi-CTA Choice",
+      "industry_fit": "Marketplaces",
+      "ai_prompt": "Split hero. Left 'For Hire', Right 'Hire a Pro'. Distinct colors for each side."
+    },
+    {
+      "id": 38,
+      "name": "Abstract 3D Shapes",
+      "industry_fit": "Startups",
+      "ai_prompt": "Floating 3D spheres/cubes. Glassmorphism cards for text."
+    },
+    {
+      "id": 39,
+      "name": "Community Avatar Stack",
+      "industry_fit": "Social, Community",
+      "ai_prompt": "Centered headline. Under CTA, overlapping stack of avatars. 'Join 50k+ members'."
+    },
+    {
+      "id": 40,
+      "name": "Masked Scroll Hero",
+      "industry_fit": "Brand Storytelling",
+      "ai_prompt": "Keyhole shape center. On scroll, keyhole expands to reveal full background image."
+    },
+    {
+      "id": 41,
+      "name": "Minimalist Search",
+      "industry_fit": "Documentation",
+      "ai_prompt": "White background. Large centered input with 'Cmd+K' hint text."
+    },
+    {
+      "id": 42,
+      "name": "Luxury Gold & Black",
+      "industry_fit": "Jewelry, Luxury",
+      "ai_prompt": "Matte black background. Gold serif typography. Thin gold border around CTA."
+    },
+    {
+      "id": 43,
+      "name": "Step-by-Step Hero",
+      "industry_fit": "Onboarding",
+      "ai_prompt": "Three numbered bubbles above headline showing 1-2-3 how-it-works steps."
+    },
+    {
+      "id": 44,
+      "name": "Video Reveal",
+      "industry_fit": "Events, Cinema",
+      "ai_prompt": "Centered small video thumbnail. On click, expands to fill screen."
+    },
+    {
+      "id": 45,
+      "name": "Split Comparison",
+      "industry_fit": "Migration, Tools",
+      "ai_prompt": "Left 'Old Way' (Grayscale), Right 'New Way' (Color). CTA center."
+    },
+    {
+      "id": 46,
+      "name": "Interactive Timeline",
+      "industry_fit": "History, Milestones",
+      "ai_prompt": "Horizontal line across middle. Clicking dates updates hero image/text."
+    },
+    {
+      "id": 47,
+      "name": "Neon Outline",
+      "industry_fit": "Bars, Nightlife",
+      "ai_prompt": "Outline text only. On hover, text fills with neon gradient."
+    },
+    {
+      "id": 48,
+      "name": "As Seen In",
+      "industry_fit": "Authors, Figures",
+      "ai_prompt": "Headline center. Row of media logos (BBC, Forbes) above headline at 50% opacity."
+    },
+    {
+      "id": 49,
+      "name": "Chat-UI Hero",
+      "industry_fit": "AI, Support",
+      "ai_prompt": "Hero mimics messaging app. Message 'typing' introduces product features."
+    },
+    {
+      "id": 50,
+      "name": "Dynamic Price Hero",
+      "industry_fit": "Cloud, Utility",
+      "ai_prompt": "Slider selects 'No. of Users'. Hero price/headline updates dynamically."
+    },
+    {
+      "id": 51,
+      "name": "The Diagonal Video Split",
+      "industry_fit": "Fitness, High Energy",
+      "ai_prompt": "Skewed background. Top half auto-playing background video, bottom half solid color with primary CTA and benefit points."
+    },
+    {
+      "id": 52,
+      "name": "Floating Card Deck",
+      "industry_fit": "Fintech, Mobile Apps",
+      "ai_prompt": "Centered H1. Underneath, a deck of three digital cards that fan out on hover. Use heavy box-shadows and rounded corners."
+    },
+    {
+      "id": 53,
+      "name": "Glassy Top-Bar Hero",
+      "industry_fit": "SaaS, Web Apps",
+      "ai_prompt": "Abstract gradient background. Entire content area contained in a floating glassmorphic card with a frosted-glass header."
+    },
+    {
+      "id": 54,
+      "name": "Scroll-Triggered Reveal",
+      "industry_fit": "Product Launches",
+      "ai_prompt": "Start with headline only. As user scrolls, a product mockup slides up into view from bottom overflow."
+    },
+    {
+      "id": 55,
+      "name": "Circular Mask Reveal",
+      "industry_fit": "Creative Portfolios",
+      "ai_prompt": "Centered text. Background image is only visible through a large circular mask that grows/shrinks on scroll."
+    },
+    {
+      "id": 56,
+      "name": "The High-Contrast Grid",
+      "industry_fit": "Architecture, Art",
+      "ai_prompt": "12-column grid background. Headline span columns 2-8. Image spans 5-12. No overlaps. Use thick grid lines."
+    },
+    {
+      "id": 57,
+      "name": "The Blinking Command",
+      "industry_fit": "DevOps, Security",
+      "ai_prompt": "Dark mode. Blinking green cursor. Typed animation: 'Deploy your future in seconds'. Terminal UI window container."
+    },
+    {
+      "id": 58,
+      "name": "Pastel Cloud Illustration",
+      "industry_fit": "Wellness, Parenting",
+      "ai_prompt": "Soft pastel gradients. Center-aligned with 2D animated cloud SVG shapes floating in background. Playful rounded font."
+    },
+    {
+      "id": 59,
+      "name": "Image-Rich Sidebar",
+      "industry_fit": "Fashion, Lifestyle",
+      "ai_prompt": "Hero split 30/70. Left 30% is a fixed high-res vertical image. Right 70% scrolls text content."
+    },
+    {
+      "id": 60,
+      "name": "Overlapping Brutalism",
+      "industry_fit": "Music, Culture",
+      "ai_prompt": "Headline partially covered by a large 'sticker' style image. Use bright primary colors and 3px borders."
+    },
+    {
+      "id": 61,
+      "name": "Animated Grain Hero",
+      "industry_fit": "Photography, Indie",
+      "ai_prompt": "Subtle animated film grain overlay on entire hero. Large white serif H1. Minimal button at bottom right."
+    },
+    {
+      "id": 62,
+      "name": "Horizontal Carousel Hero",
+      "industry_fit": "Travel, Photography",
+      "ai_prompt": "Full-screen horizontal slider. Each slide has its own specific headline and CTA. Background images change per slide."
+    },
+    {
+      "id": 63,
+      "name": "Abstract Wireframe",
+      "industry_fit": "Corporate, AI Tools",
+      "ai_prompt": "White background with 3D rotating wireframe sphere. Left-aligned content with blue primary color."
+    },
+    {
+      "id": 64,
+      "name": "Countdown Clock Hero",
+      "industry_fit": "Events, Product Drops",
+      "ai_prompt": "Massive centered countdown timer. Headline above, 'Notify Me' email form below. Vibrant background."
+    },
+    {
+      "id": 65,
+      "name": "Dual Navigation Hero",
+      "industry_fit": "Marketplaces",
+      "ai_prompt": "Two giant buttons taking up 50% width each. Left 'Hire', Right 'Work'. Images reveal on button hover."
+    },
+    {
+      "id": 66,
+      "name": "Paper Texture Background",
+      "industry_fit": "Artisan, Handmade",
+      "ai_prompt": "Background uses a high-res paper texture image. Serif typography and sketch-like SVG icons."
+    },
+    {
+      "id": 67,
+      "name": "The Logo Reveal",
+      "industry_fit": "Brand Launches",
+      "ai_prompt": "Logo starts centered, then slides up to make room for a fade-in headline and CTA on page load."
+    },
+    {
+      "id": 68,
+      "name": "Scattered Image Background",
+      "industry_fit": "Creative Agencies",
+      "ai_prompt": "Headline centered. 5-7 small images floating 'randomly' in the background with parallax effect."
+    },
+    {
+      "id": 69,
+      "name": "Deep Shadow Minimal",
+      "industry_fit": "B2B SaaS",
+      "ai_prompt": "Light background. Elements use very large, soft-blur shadows (e.g., 60px blur) to create extreme depth."
+    },
+    {
+      "id": 70,
+      "name": "The 'Ask Me' Input",
+      "industry_fit": "Consulting, AI",
+      "ai_prompt": "Centered large text input: 'How can we help you today?'. Hero focuses purely on search-as-action."
+    },
+    {
+      "id": 71,
+      "name": "Blurred Video Background",
+      "industry_fit": "Luxury, Travel",
+      "ai_prompt": "Auto-play muted video background with high blur filter. Sharp white typography centered on top."
+    },
+    {
+      "id": 72,
+      "name": "The Massive Menu",
+      "industry_fit": "Portfolio, Agencies",
+      "ai_prompt": "Hero is literally the nav menu: 5 large links. Hovering links changes the background color or image."
+    },
+    {
+      "id": 73,
+      "name": "Isometric Scene Hero",
+      "industry_fit": "Explainer SaaS",
+      "ai_prompt": "Right: Large isometric illustration scene. Left: Headline and CTA. Use pastel-rich color palette."
+    },
+    {
+      "id": 74,
+      "name": "The Skewed Hero",
+      "industry_fit": "Fitness, Energy Brands",
+      "ai_prompt": "Entire section is tilted 5 degrees using CSS skew. Content is un-skewed to remain readable."
+    },
+    {
+      "id": 75,
+      "name": "Dot-Matrix Pulsing",
+      "industry_fit": "Tech, Future Tech",
+      "ai_prompt": "Background is a grid of small dots. Dots near the cursor pulse or scale up on mouse-move."
+    },
+    {
+      "id": 76,
+      "name": "Big-Number Impact",
+      "industry_fit": "Non-Profit, Fintech",
+      "ai_prompt": "H1 is a massive statistic (e.g., 1,000,000+). Subtext explains the impact under the number."
+    },
+    {
+      "id": 77,
+      "name": "Product Hotspot Hero",
+      "industry_fit": "Hardware, Real Estate",
+      "ai_prompt": "Large product/house image. Interactive pulsing 'hotspots' that show tooltips with more info on hover."
+    },
+    {
+      "id": 80,
+      "name": "Vibrant Mesh Gradient",
+      "industry_fit": "Design Tools",
+      "ai_prompt": "High-intensity animated mesh gradient (Pink/Yellow/Blue). White center card for text content."
+    },
+    {
+      "id": 81,
+      "name": "Simple Headline Focus",
+      "industry_fit": "Writing, Minimalist",
+      "ai_prompt": "White background. Large H1 only. No imagery. No CTA. Focuses on typography and copy."
+    },
+    {
+      "id": 82,
+      "name": "The Map Pin Hero",
+      "industry_fit": "Logistics, Delivery",
+      "ai_prompt": "Interactive map background with a 3D animated pin. Sidebar for address entry and CTA."
+    },
+    {
+      "id": 83,
+      "name": "Slider Quote Hero",
+      "industry_fit": "Insurance, Finance",
+      "ai_prompt": "Centered text. A range slider for 'Coverage Amount'. Number update in the headline dynamically."
+    },
+    {
+      "id": 84,
+      "name": "Feature List Stack",
+      "industry_fit": "Mobile Apps",
+      "ai_prompt": "Left: Text and CTA. Right: Vertical list of 4 features with colorful icons and progress bars."
+    },
+    {
+      "id": 85,
+      "name": "Full Overlay Reveal",
+      "industry_fit": "Portfolios",
+      "ai_prompt": "Background image. On load, a colorful overlay slides from left to right revealing the image and text."
+    },
+    {
+      "id": 86,
+      "name": "Split Horizontal Hero",
+      "industry_fit": "Education",
+      "ai_prompt": "Top half solid color, bottom half white. Text centered on the dividing line. Clean and balanced."
+    },
+    {
+      "id": 87,
+      "name": "Icon Rain Background",
+      "industry_fit": "SaaS Integrations",
+      "ai_prompt": "Headline center. 20+ app icons falling/floating slowly in the background with light opacity."
+    },
+    {
+      "id": 88,
+      "name": "Shape-Mask Video",
+      "industry_fit": "Brand Storytelling",
+      "ai_prompt": "A specific SVG shape (e.g., a lightning bolt) acts as a mask for a background video."
+    },
+    {
+      "id": 89,
+      "name": "Large Card UI",
+      "industry_fit": "Mobile Apps",
+      "ai_prompt": "A single oversized centered card (bg-white) with 48px border-radius. Contains all hero content."
+    },
+    {
+      "id": 90,
+      "name": "Grid Highlight Hero",
+      "industry_fit": "Photography",
+      "ai_prompt": "9-cell grid. One cell 'active' showing a color image; others are grayscale. Active cell rotates."
+    },
+    {
+      "id": 91,
+      "name": "Process Step Hero",
+      "industry_fit": "Service Business",
+      "ai_prompt": "Split hero. Right: Video of UI. Left: A 1-2-3 step list that highlights as video plays."
+    },
+    {
+      "id": 92,
+      "name": "Concentric Pulsing",
+      "industry_fit": "Networking, Security",
+      "ai_prompt": "Animated concentric circles in background. Text centered in the eye of the circles."
+    },
+    {
+      "id": 93,
+      "name": "Hand-Drawn Underline",
+      "industry_fit": "Personal Brands",
+      "ai_prompt": "Centered H1. Key words have SVG 'hand-drawn' underlines that animate in on load."
+    },
+    {
+      "id": 94,
+      "name": "Dark Navbar Sidebar",
+      "industry_fit": "Project Management",
+      "ai_prompt": "Hero includes a fixed dark vertical sidebar on left. Main content is centered in white space."
+    },
+    {
+      "id": 95,
+      "name": "Cursor Spotlight",
+      "industry_fit": "Creative Agencies",
+      "ai_prompt": "Dark background. A 'spotlight' mask follows cursor to reveal high-res portfolio images."
+    },
+    {
+      "id": 96,
+      "name": "3D Flip Card Hero",
+      "industry_fit": "Fitness, Real Estate",
+      "ai_prompt": "Main hero image is a 3D card that flips every 3s to show 'Before' and 'After' shots."
+    },
+    {
+      "id": 97,
+      "name": "Vertical Word Slider",
+      "industry_fit": "Agencies, SaaS",
+      "ai_prompt": "Sentence: 'Build your [Word]'. [Word] slides vertically through a list (Apps, Sites, SaaS)."
+    },
+    {
+      "id": 98,
+      "name": "Glass Multi-Stack",
+      "industry_fit": "Crypto, Fintech",
+      "ai_prompt": "3 semi-transparent glass cards stacked with a 3D perspective. Headline in front card."
+    },
+    {
+      "id": 99,
+      "name": "Pixelated Reveal",
+      "industry_fit": "Indie Games",
+      "ai_prompt": "Image background. On load, image reveals through a pixelated 'dissolve' animation."
+    },
+    {
+      "id": 100,
+      "name": "Handwriting Notes Overlay",
+      "industry_fit": "Coaching, Education",
+      "ai_prompt": "Clean photography background. Red 'hand-written' arrows and notes scribbled over the image."
+    },
+    {
+      "id": 78,
+      "name": "Low-Angle Monumental",
+      "industry_fit": "Luxury Goods",
+      "ai_prompt": "Product shown from an extreme low angle. Text top-left. Creates a sense of grandeur."
+    },
+    {
+      "id": 79,
+      "name": "Dynamic Color Cycle",
+      "industry_fit": "Design Studios",
+      "ai_prompt": "Background color cycles through 5 brand colors every 2 seconds smoothly. White text."
+    }
+  ]
+}

@@ -1,0 +1,304 @@
+{
+  "about_designs": [
+    {
+      "id": 1,
+      "name": "The Visual Timeline",
+      "industry_fit": "History, Corporate Heritage",
+      "ai_prompt": "Vertical center-line timeline. Left and right alternating cards with years in bold. On scroll, icons on the timeline animate/fill with color."
+    },
+    {
+      "id": 2,
+      "name": "The Video Storyteller",
+      "industry_fit": "Non-Profit, Creative Agencies",
+      "ai_prompt": "Full-width background video (muted). Centered white card with 70% opacity containing 'Our Mission' text. Play button opens a high-res modal."
+    },
+    {
+      "id": 3,
+      "name": "The Interactive Team Grid",
+      "industry_fit": "Tech Startups, Design Firms",
+      "ai_prompt": "Grid of grayscale headshots. On hover, image turns to color and slides up to reveal social media icons and a 'Fun Fact' subtext."
+    },
+    {
+      "id": 4,
+      "name": "The Mosaic Philosophy",
+      "industry_fit": "Architecture, Luxury Brands",
+      "ai_prompt": "Asymmetric masonry grid of 5 images. One large text block in the center with a serif font. Background color is a soft warm gray (#f5f5f5)."
+    },
+    {
+      "id": 5,
+      "name": "The Stat-Focused Growth",
+      "industry_fit": "Fintech, Logistics",
+      "ai_prompt": "Split 50/50. Left: Narrative text. Right: Four large animated 'odometer' style counters showing 'Years Active', 'Projects', and 'Clients'."
+    },
+    {
+      "id": 6,
+      "name": "The Founders' Letter",
+      "industry_fit": "Personal Brands, Consulting",
+      "ai_prompt": "Clean white page feel. Large signature image at the bottom. Elegant serif typography with extra-wide margins (max-width 800px)."
+    },
+    {
+      "id": 7,
+      "name": "The Values Bento Box",
+      "industry_fit": "SaaS, Modern Apps",
+      "ai_prompt": "Bento-style grid of 6 cards. Each card represents a company value with a unique colorful SVG icon and a 'glassmorphism' background effect."
+    },
+    {
+      "id": 8,
+      "name": "The Geographic Reach",
+      "industry_fit": "Global Logistics, Travel",
+      "ai_prompt": "Dark theme. Interactive SVG world map with pulsing 'office' locations. Clicking a dot updates the text block on the left with office details."
+    },
+    {
+      "id": 9,
+      "name": "The Side-by-Side Philosophy",
+      "industry_fit": "Health & Wellness, Spas",
+      "ai_prompt": "Large high-res image on left. Right side: Multi-accordion style 'About Us', 'Our Process', 'Our Vision' that expands on click."
+    },
+    {
+      "id": 10,
+      "name": "The Parallax Narrative",
+      "industry_fit": "Art Galleries, Fashion",
+      "ai_prompt": "Single column. Text blocks separated by full-width parallax images that create a deep sense of movement during vertical scrolling."
+    },
+    {
+      "id": 11,
+      "name": "The Minimalist 'Why'",
+      "industry_fit": "SaaS, B2B",
+      "ai_prompt": "Centered H2 'Why We Exist'. Three simple columns below with minimalist icons and 2-sentence descriptions. Tons of white space."
+    },
+    {
+      "id": 12,
+      "name": "The Progress Bar Story",
+      "industry_fit": "Education, Skill-sharing",
+      "ai_prompt": "Left side text. Right side: Animated progress bars showing 'Expertise Levels' in different domains (e.g., Design 95%, Dev 90%)."
+    },
+    {
+      "id": 13,
+      "name": "The Tabbed Experience",
+      "industry_fit": "Corporate, Law Firms",
+      "ai_prompt": "Horizontal tabs at the top (History, Leadership, Awards). Content fades in/out based on selection. Professional navy and gold palette."
+    },
+    {
+      "id": 14,
+      "name": "The Sketch & Photo Mix",
+      "industry_fit": "Creative Agencies, Interior Design",
+      "ai_prompt": "Real photos of the office with 'hand-drawn' SVG elements (arrows, circles, scribbles) highlighting specific team details."
+    },
+    {
+      "id": 15,
+      "name": "The Circular Mission",
+      "industry_fit": "Environmental, Biotech",
+      "ai_prompt": "Text inside a large centered circle. Small orbiting icons representing 'Sustainability', 'Innovation', and 'Research'."
+    },
+    {
+      "id": 16,
+      "name": "The Dark Mode Vision",
+      "industry_fit": "Cybersecurity, AI",
+      "ai_prompt": "Deep black background. Text has a subtle 'glitch' effect on hover. Neon green accents for primary bullet points."
+    },
+    {
+      "id": 17,
+      "name": "The Magazine Spread",
+      "industry_fit": "Editorial, Lifestyle",
+      "ai_prompt": "3-column layout. Column 1: Small image. Column 2: Large text. Column 3: Two stacked smaller images. Overlapping text on images."
+    },
+    {
+      "id": 18,
+      "name": "The Quote-First Design",
+      "industry_fit": "Coaching, Speaking",
+      "ai_prompt": "Massive 80px quote marks. Centered mission statement in 32px font. Background is a very soft gradient wash."
+    },
+    {
+      "id": 19,
+      "name": "The Tech Stack Grid",
+      "industry_fit": "Dev Agencies, Software",
+      "ai_prompt": "Titled 'How we build'. Grid of 12+ tech logos (React, Python, etc.) with a gray-to-color transition on hover."
+    },
+    {
+      "id": 20,
+      "name": "The Card Slider",
+      "industry_fit": "Real Estate, Portfolio",
+      "ai_prompt": "Horizontal scrolling cards. Each card contains an image of a 'milestone project' and a short description of the company's role."
+    },
+    {
+      "id": 21,
+      "name": "The Brutalist About",
+      "industry_fit": "Underground Brands, Music",
+      "ai_prompt": "4px solid black borders around every text block. Neon yellow background. Unconventional font like 'Impact' or 'Courier'."
+    },
+    {
+      "id": 22,
+      "name": "The Floating Illustration",
+      "industry_fit": "Startups, EdTech",
+      "ai_prompt": "Split layout. Left: Centered text. Right: Large 3D character illustration that follows the mouse cursor movement."
+    },
+    {
+      "id": 23,
+      "name": "The Multi-layered Depth",
+      "industry_fit": "Premium SaaS, Fintech",
+      "ai_prompt": "Background image with a 10px blur. Foreground contains three overlapping white cards with 'About', 'Team', 'Press'."
+    },
+    {
+      "id": 24,
+      "name": "The Step-by-Step Logic",
+      "industry_fit": "Agencies, Consulting",
+      "ai_prompt": "Focuses on 'How we work'. A sequence of 4 circles connected by a dotted line. Clicking each circle reveals a phase description."
+    },
+    {
+      "id": 25,
+      "name": "The Signature Hero-About",
+      "industry_fit": "Authors, Public Figures",
+      "ai_prompt": "Large portrait on the right. Left side has a handwritten-style greeting 'Hi, I\u2019m...' and 3 paragraphs of narrative text."
+    },
+    {
+      "id": 26,
+      "name": "The Logo Cloud History",
+      "industry_fit": "Enterprise B2B",
+      "ai_prompt": "Centered 'Trusted by' logo cloud at the top. Below, a 2-column layout with company mission and a 'Work with us' CTA."
+    },
+    {
+      "id": 27,
+      "name": "The Glassmorphism Stats",
+      "industry_fit": "Crypto, Modern Finance",
+      "ai_prompt": "Colorful abstract background. Frosted glass card in the center containing text and 3 key metrics in glowing blue font."
+    },
+    {
+      "id": 28,
+      "name": "The Split Scroll",
+      "industry_fit": "Modern Portfolio",
+      "ai_prompt": "Left side stays fixed with an image. Right side scrolls through multiple sections of text (Who, What, Where)."
+    },
+    {
+      "id": 29,
+      "name": "The Organic Wave",
+      "industry_fit": "Wellness, Skincare",
+      "ai_prompt": "SVG wave dividers between about sections. Soft pastel green and cream colors. Images have 'blob' shaped masks."
+    },
+    {
+      "id": 30,
+      "name": "The Press Mentions Grid",
+      "industry_fit": "Startups, PR Firms",
+      "ai_prompt": "About text followed by a grid of magazine/news logos. Clicking a logo opens a link to the press feature."
+    },
+    {
+      "id": 31,
+      "name": "The Code Terminal About",
+      "industry_fit": "Cybersecurity, Linux Tools",
+      "ai_prompt": "Hero mimics a terminal. 'cat about.txt' command reveals the company history in a monospaced green font on black."
+    },
+    {
+      "id": 32,
+      "name": "The Floating Icon Cloud",
+      "industry_fit": "Marketing Agencies",
+      "ai_prompt": "A central 'About Us' bubble surrounded by floating icons (SEO, Social, PPC) that drift slowly using CSS keyframes."
+    },
+    {
+      "id": 33,
+      "name": "The Video Testimonial",
+      "industry_fit": "Customer Success, SaaS",
+      "ai_prompt": "Large centered video of a customer talking about the company, wrapped in a frame that looks like a high-end monitor."
+    },
+    {
+      "id": 34,
+      "name": "The Infinite Marquee About",
+      "industry_fit": "Creative Design",
+      "ai_prompt": "Large bold text marquee scrolling horizontally with phrases like 'WE DESIGN', 'WE BUILD', 'WE SCALE'. Static text below."
+    },
+    {
+      "id": 35,
+      "name": "The Card Flip Team",
+      "industry_fit": "Real Estate, HR",
+      "ai_prompt": "Grid of team photos. On click, the card flips in 3D to show the person's bio and contact info on the back."
+    },
+    {
+      "id": 36,
+      "name": "The High-Contrast Editorial",
+      "industry_fit": "Fashion, High-End Art",
+      "ai_prompt": "Solid black background. 100px white serif text for the headline. Images are grayscale until hovered."
+    },
+    {
+      "id": 37,
+      "name": "The Story Slider",
+      "industry_fit": "Travel, Outdoors",
+      "ai_prompt": "Full-screen image slider. Each slide represents a year of the company's life with a 2-sentence caption at the bottom left."
+    },
+    {
+      "id": 38,
+      "name": "The Roadmap Design",
+      "industry_fit": "Product Development, Web3",
+      "ai_prompt": "A futuristic roadmap showing 'Past', 'Present', and 'Future' goals with glowing nodes and tech-inspired lines."
+    },
+    {
+      "id": 39,
+      "name": "The Minimalist 'Team Only'",
+      "industry_fit": "Boutique Agencies",
+      "ai_prompt": "No history text. Just a large grid of high-quality team photos with name/role appearing on hover. Soft shadows."
+    },
+    {
+      "id": 40,
+      "name": "The Dual-Tone Split",
+      "industry_fit": "Sports, Energetic Brands",
+      "ai_prompt": "Screen split vertically. Left is bright red with 'Our Passion'. Right is black with 'Our Results'. Content reveals on scroll."
+    },
+    {
+      "id": 41,
+      "name": "The Accordion Process",
+      "industry_fit": "Logistics, Legal",
+      "ai_prompt": "Vertical accordion taking up 100% width. Each step of the company process is a bar that expands to show detail."
+    },
+    {
+      "id": 42,
+      "name": "The 'In the News' Carousel",
+      "industry_fit": "Finance, Large Corp",
+      "ai_prompt": "Headline and subtext. Below, a carousel of news article cards with 'Read More' buttons and date stamps."
+    },
+    {
+      "id": 43,
+      "name": "The Perspective Grid",
+      "industry_fit": "Architectural Tech",
+      "ai_prompt": "Grid of images skewed in 3D perspective. Text blocks are placed 'in between' the floating images."
+    },
+    {
+      "id": 44,
+      "name": "The Interactive Infographic",
+      "industry_fit": "Health, Data Science",
+      "ai_prompt": "Animated SVG showing a cycle (e.g., 'Research -> Test -> Scale'). Hovering nodes highlights the matching text description."
+    },
+    {
+      "id": 45,
+      "name": "The Instagram Grid About",
+      "industry_fit": "Influencers, Lifestyle Brands",
+      "ai_prompt": "3x3 grid of square images that pull directly from a social feed. Text is centered above the grid."
+    },
+    {
+      "id": 46,
+      "name": "The 'Meet the Founder' Video",
+      "industry_fit": "Startups, Non-Profits",
+      "ai_prompt": "Large video on the left (vertical phone ratio). Text on the right with a 'Book a Call' button immediately after."
+    },
+    {
+      "id": 47,
+      "name": "The Soft Shadow Cards",
+      "industry_fit": "EdTech, Kids Brands",
+      "ai_prompt": "Three large rounded cards (blue, yellow, pink). Each has a massive soft shadow and simple 10-word mission statements."
+    },
+    {
+      "id": 48,
+      "name": "The Wireframe Blueprint",
+      "industry_fit": "Engineering, SaaS",
+      "ai_prompt": "Background is a blueprint grid. Text is aligned to grid lines. Images have 'blueprint' style blue tint overlays."
+    },
+    {
+      "id": 49,
+      "name": "The Minimalist Awards",
+      "industry_fit": "Advertising, Film",
+      "ai_prompt": "Simple list of award titles and years. No images. Uses high-end typography and extreme letter spacing for a luxury feel."
+    },
+    {
+      "id": 50,
+      "name": "The Chat Conversation",
+      "industry_fit": "AI, Customer Support Apps",
+      "ai_prompt": "About section looks like a Slack or WhatsApp thread explaining the company mission through 'messages'."
+    }
+  ]
+}
