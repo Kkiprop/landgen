@@ -1,6 +1,12 @@
 import { MongoClient, Db, Collection, Document } from 'mongodb';
 
-const uri = 'mongodb://mongoheydo:dtcaFrR9S9t7ozRS@mongoforheydotech-shard-00-00.5uryy.mongodb.net:27017,mongoforheydotech-shard-00-01.5uryy.mongodb.net:27017,mongoforheydotech-shard-00-02.5uryy.mongodb.net:27017/?authSource=admin&authMechanism=DEFAULT&tls=true&retryWrites=true&appName=Heydo_mongo&w=majority';
+const uri = (() => {
+  const value = process.env.MONGODB_URI;
+  if (!value) {
+    throw new Error('Missing MONGODB_URI environment variable');
+  }
+  return value;
+})();
 const dbName = 'Lander';
 
 let cachedClient: MongoClient | null = null;
