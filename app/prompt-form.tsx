@@ -1,7 +1,8 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useState, useEffect } from 'react';
-import { FiArrowRight, FiCheckCircle, FiCopy, FiLoader, FiPlus } from 'react-icons/fi';
+import { FiArrowLeft, FiArrowRight, FiCheckCircle, FiCopy, FiLoader, FiPlus } from 'react-icons/fi';
 import ImageUploadModal from './ImageUploadModal';
 import { GENERATION_SECTION_OPTIONS, type GenerationBrief } from '../lib/generation-brief';
 
@@ -84,6 +85,67 @@ const PRESET_PALETTES = [
   },
 ];
 
+const PALETTE_SWATCH_CLASSNAMES: Record<string, { primary: string; secondary: string; accent: string }> = {
+  'ocean-sky': {
+    primary: 'bg-sky-500',
+    secondary: 'bg-slate-950',
+    accent: 'bg-orange-500',
+  },
+  'forest-gold': {
+    primary: 'bg-green-700',
+    secondary: 'bg-slate-900',
+    accent: 'bg-yellow-400',
+  },
+  'sunset-glow': {
+    primary: 'bg-orange-600',
+    secondary: 'bg-gray-900',
+    accent: 'bg-rose-400',
+  },
+  'royal-violet': {
+    primary: 'bg-violet-600',
+    secondary: 'bg-slate-950',
+    accent: 'bg-green-500',
+  },
+  'rose-champagne': {
+    primary: 'bg-rose-600',
+    secondary: 'bg-gray-800',
+    accent: 'bg-amber-400',
+  },
+  'solar-gold': {
+    primary: 'bg-yellow-600',
+    secondary: 'bg-slate-950',
+    accent: 'bg-sky-400',
+  },
+  'charcoal-teal': {
+    primary: 'bg-teal-700',
+    secondary: 'bg-slate-950',
+    accent: 'bg-cyan-500',
+  },
+  sandstone: {
+    primary: 'bg-orange-500',
+    secondary: 'bg-stone-800',
+    accent: 'bg-yellow-500',
+  },
+};
+
+const FORM_STEPS = [
+  {
+    id: 'basics',
+    title: 'Business Basics',
+    description: 'Core details about the business and the site you want to generate.',
+  },
+  {
+    id: 'branding',
+    title: 'Brand Direction',
+    description: 'Choose the overall style and color palette for the generated site.',
+  },
+  {
+    id: 'content',
+    title: 'Content And Contact',
+    description: 'Pick page sections and add optional contact or guidance details.',
+  },
+] as const;
+
 const initialBriefForm: BriefFormState = {
   businessName: '',
   websiteType: 'Landing page',
@@ -147,6 +209,7 @@ function buildPromptFromBrief(form: BriefFormState) {
 
 export default function PromptForm() {
   const [brief, setBrief] = useState<BriefFormState>(initialBriefForm);
+  const [currentStep, setCurrentStep] = useState(0);
   const [showImageModal, setShowImageModal] = useState(false);
   // Store id, filename, mimetype, name, alt for each image
   const [images, setImages] = useState<Array<{ id: string; filename: string; mimetype: string; name: string; alt: string }>>([]);
@@ -234,18 +297,51 @@ export default function PromptForm() {
     });
   }
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setResult(null);
+  function validateStep(stepIndex: number) {
+    if (stepIndex === 0) {
+      if (!brief.businessName.trim() || !brief.websiteType.trim() || !brief.businessPurpose.trim()) {
+        return 'Please complete the required business details before continuing.';
+      }
+    }
 
-    if (!brief.businessName.trim() || !brief.websiteType.trim() || !brief.businessPurpose.trim()) {
-      setError('Please complete all required questions before generating.');
+    if (stepIndex === 2 && brief.sections.length === 0) {
+      return 'Please choose at least one section for the website.';
+    }
+
+    return null;
+  }
+
+  function goToPreviousStep() {
+    setError(null);
+    setCurrentStep((step) => Math.max(step - 1, 0));
+  }
+
+  function goToNextStep() {
+    const stepError = validateStep(currentStep);
+    if (stepError) {
+      setError(stepError);
       return;
     }
 
-    if (brief.sections.length === 0) {
-      setError('Please choose at least one section for the website.');
+    setError(null);
+    setCurrentStep((step) => Math.min(step + 1, FORM_STEPS.length - 1));
+  }
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+
+    if (currentStep < FORM_STEPS.length - 1) {
+      goToNextStep();
+      return;
+    }
+
+    setError(null);
+    setResult(null);
+
+    const stepError = validateStep(0) || validateStep(2);
+    if (stepError) {
+      setError(stepError);
+      setCurrentStep(validateStep(0) ? 0 : 2);
       return;
     }
 
@@ -285,294 +381,348 @@ export default function PromptForm() {
   }
 
   return (
-    <div className="relative max-w-4xl mx-auto pb-20">
+    <div className="relative pb-12">
       <ImageUploadModal
         isOpen={showImageModal}
         onClose={() => setShowImageModal(false)}
         onUpload={handleImageUpload} 
       />
 
-      {/* Image Gallery Section (Non-form container) */}
-      <div className="mb-8 space-y-5 rounded-[1.5rem] border border-slate-200 bg-slate-50/85 p-6 transition-all hover:bg-slate-50">
-        <div className="flex items-center justify-between">
+      <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-bold text-slate-900">Brand Assets</h3>
-            <p className="text-xs text-slate-500">Images to be used by the AI during generation</p>
+            <h3 className="text-sm font-semibold text-slate-900">Brand assets</h3>
+            <p className="text-xs text-slate-500">{images.length} uploaded</p>
           </div>
-          <button
-            type="button"
-            onClick={() => setShowImageModal(true)}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold shadow-sm transition"
-          >
-            <FiPlus className="h-3.5 w-3.5" />
-            Add Image
-          </button>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/dashboard/assets"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400"
+            >
+              Manage assets
+            </Link>
+            <button
+              type="button"
+              onClick={() => setShowImageModal(true)}
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400"
+            >
+              <FiPlus className="h-3.5 w-3.5" />
+              Add asset
+            </button>
+          </div>
         </div>
 
         {images.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
             {images.map((img, idx) => (
-              <div key={`${img.id}-${idx}`} className="flex items-center gap-3 border border-slate-200 rounded-xl p-2.5 bg-white shadow-sm">
-                <img src={`/api/user-images/${img.id}`} alt={img.alt} className="w-12 h-12 object-cover rounded-lg border border-slate-100" />
+              <div key={`${img.id}-${idx}`} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
+                <img src={`/api/user-images/${img.id}`} alt={img.alt} className="h-10 w-10 rounded-lg border border-slate-100 object-cover" />
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-bold text-slate-900 truncate">{img.name}</div>
-                  <div className="text-[10px] text-slate-500 truncate italic">{img.alt || 'No alt text'}</div>
+                  <div className="truncate text-xs font-medium text-slate-900">{img.name}</div>
+                  <div className="truncate text-[11px] text-slate-500">{img.alt || 'No alt text'}</div>
                 </div>
               </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-6 border border-dashed border-slate-300 rounded-xl">
-             <p className="text-xs text-slate-400">No custom images uploaded yet.</p>
+          <div className="mt-4 rounded-xl border border-dashed border-slate-300 bg-white px-4 py-6 text-center">
+             <p className="text-xs text-slate-400">No assets uploaded.</p>
           </div>
         )}
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Dynamic Questions */}
-        <div className="space-y-4">
-            <QuestionBlock index={1} title="Business Name" required>
-            <TextInput
-                value={brief.businessName}
-                onChange={(val) => updateBriefField('businessName', val)}
-                placeholder="e.g. Coastal Bites Restaurant"
-            />
-            </QuestionBlock>
-
-            <QuestionBlock index={2} title="Website Type" required>
-            <SelectInput
-                value={brief.websiteType}
-                options={websiteTypeOptions}
-                onChange={(val) => updateBriefField('websiteType', val)}
-            />
-            </QuestionBlock>
-
-            <QuestionBlock index={3} title="Business Purpose" required>
-            <TextAreaInput
-                value={brief.businessPurpose}
-                onChange={(val) => updateBriefField('businessPurpose', val)}
-                placeholder="Describe what you do and what makes you special..."
-            />
-            </QuestionBlock>
-
-            <QuestionBlock index={4} title="Visual Style" required>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {visualStyleOptions.map((option) => (
-                <button
-                    key={option}
-                    type="button"
-                    onClick={() => updateBriefField('visualStyle', option)}
-                    className={brief.visualStyle === option 
-                        ? 'rounded-xl border-2 border-sky-400 bg-white p-3 text-sm font-bold text-sky-700' 
-                        : 'rounded-xl border border-slate-200 bg-white/80 p-3 text-sm text-slate-600 hover:bg-white'}
-                >
-                    {option}
-                </button>
-                ))}
+        <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500">
+                Step {currentStep + 1} of {FORM_STEPS.length}
+              </p>
+              <h2 className="mt-1 text-lg font-semibold text-slate-950">{FORM_STEPS[currentStep].title}</h2>
             </div>
-            </QuestionBlock>
-
-            <QuestionBlock index={5} title="Brand Colors (3-color palette)">
-            <p className="mb-3 text-xs text-slate-500">
-              Start by choosing one of the preset palettes below. If none feel right, switch to a custom palette and fine-tune the three colors.
-            </p>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {PRESET_PALETTES.map((palette) => {
-                const active = selectedPaletteId === palette.id;
+            <div className="flex flex-wrap gap-2">
+              {FORM_STEPS.map((step, index) => {
+                const isActive = index === currentStep;
+                const isComplete = index < currentStep;
                 return (
-                  <button
-                    key={palette.id}
-                    type="button"
-                    onClick={() => {
-                      setSelectedPaletteId(palette.id);
-                      setBrief((current) => ({
-                        ...current,
-                        brandColor: palette.primary as BriefFormState['brandColor'],
-                        brandColorSecondary: palette.secondary as BriefFormState['brandColorSecondary'],
-                        brandColorAccent: palette.accent as BriefFormState['brandColorAccent'],
-                      }));
-                    }}
+                  <div
+                    key={step.id}
                     className={
-                      active
-                        ? 'flex items-center justify-between gap-3 rounded-xl border-2 border-sky-400 bg-white p-3 text-left shadow-sm ring-2 ring-sky-50'
-                        : 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/80 p-3 text-left hover:border-slate-300 hover:bg-white'
+                      isActive
+                        ? 'rounded-xl border border-slate-900 bg-slate-900 px-3 py-2'
+                        : isComplete
+                          ? 'rounded-xl border border-slate-200 bg-white px-3 py-2'
+                          : 'rounded-xl border border-slate-200 bg-transparent px-3 py-2'
                     }
                   >
-                    <div className="space-y-1">
-                      <p className="text-xs font-bold text-slate-900">{palette.label}</p>
-                      <p className="text-[11px] text-slate-500">{palette.description}</p>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <span
-                        className="h-6 w-6 rounded-full border border-slate-200"
-                        style={{ backgroundColor: palette.primary }}
-                      />
-                      <span
-                        className="h-6 w-6 rounded-full border border-slate-200"
-                        style={{ backgroundColor: palette.secondary }}
-                      />
-                      <span
-                        className="h-6 w-6 rounded-full border border-slate-200"
-                        style={{ backgroundColor: palette.accent }}
-                      />
-                    </div>
-                  </button>
+                    <p className={isActive ? 'text-[11px] font-medium text-white' : 'text-[11px] font-medium text-slate-600'}>
+                      {index + 1}. {step.title}
+                    </p>
+                  </div>
                 );
               })}
             </div>
+          </div>
+        </div>
 
-            <div className="mt-4 flex items-center justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-3 py-2">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Custom palette</p>
-                <p className="text-[11px] text-slate-500">Use this if none of the presets match your brand.</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedPaletteId('custom')}
-                className={
-                  selectedPaletteId === 'custom'
-                    ? 'rounded-full bg-slate-900 px-3 py-1 text-[11px] font-semibold text-white'
-                    : 'rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 border border-slate-300 hover:bg-slate-100'
-                }
-              >
-                {selectedPaletteId === 'custom' ? 'Custom selected' : 'Use custom palette'}
-              </button>
-            </div>
+        <div className="space-y-4">
+          {currentStep === 0 && (
+            <>
+              <QuestionBlock index={1} title="Business Name" required>
+                <TextInput
+                  value={brief.businessName}
+                  onChange={(val) => updateBriefField('businessName', val)}
+                  placeholder="e.g. Coastal Bites Restaurant"
+                />
+              </QuestionBlock>
 
-            {selectedPaletteId === 'custom' && (
-              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Primary</p>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={brief.brandColor}
-                      onChange={(e) => updateBriefField('brandColor', e.target.value as BriefFormState['brandColor'])}
-                      className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
-                    />
-                    <input
-                      type="text"
-                      value={brief.brandColor}
-                      onChange={(e) => updateBriefField('brandColor', e.target.value as BriefFormState['brandColor'])}
-                      className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
-                      placeholder="#0ea5e9"
-                    />
-                  </div>
+              <QuestionBlock index={2} title="Website Type" required>
+                <SelectInput
+                  value={brief.websiteType}
+                  options={websiteTypeOptions}
+                  onChange={(val) => updateBriefField('websiteType', val)}
+                />
+              </QuestionBlock>
+
+              <QuestionBlock index={3} title="Business Purpose" required>
+                <TextAreaInput
+                  value={brief.businessPurpose}
+                  onChange={(val) => updateBriefField('businessPurpose', val)}
+                  placeholder="Describe what you do and what makes you special..."
+                />
+              </QuestionBlock>
+
+              <QuestionBlock index={4} title="Target Audience">
+                <TextAreaInput
+                  value={brief.targetAudience}
+                  onChange={(val) => updateBriefField('targetAudience', val)}
+                  placeholder="Who is this site trying to reach?"
+                />
+              </QuestionBlock>
+            </>
+          )}
+
+          {currentStep === 1 && (
+            <>
+              <QuestionBlock index={5} title="Visual Style" required>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {visualStyleOptions.map((option) => (
+                    <button
+                      key={option}
+                      type="button"
+                      onClick={() => updateBriefField('visualStyle', option)}
+                      className={brief.visualStyle === option
+                        ? 'rounded-xl border-2 border-sky-400 bg-white p-3 text-sm font-bold text-sky-700'
+                        : 'rounded-xl border border-slate-200 bg-white/80 p-3 text-sm text-slate-600 hover:bg-white'}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              </QuestionBlock>
+
+              <QuestionBlock index={6} title="Brand Colors (3-color palette)">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {PRESET_PALETTES.map((palette) => {
+                    const active = selectedPaletteId === palette.id;
+                    const swatches = PALETTE_SWATCH_CLASSNAMES[palette.id];
+
+                    return (
+                      <button
+                        key={palette.id}
+                        type="button"
+                        onClick={() => {
+                          setSelectedPaletteId(palette.id);
+                          setBrief((current) => ({
+                            ...current,
+                            brandColor: palette.primary as BriefFormState['brandColor'],
+                            brandColorSecondary: palette.secondary as BriefFormState['brandColorSecondary'],
+                            brandColorAccent: palette.accent as BriefFormState['brandColorAccent'],
+                          }));
+                        }}
+                        className={
+                          active
+                            ? 'flex items-center justify-between gap-3 rounded-xl border-2 border-sky-400 bg-white p-3 text-left shadow-sm ring-2 ring-sky-50'
+                            : 'flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white/80 p-3 text-left hover:border-slate-300 hover:bg-white'
+                        }
+                      >
+                        <div className="space-y-1">
+                          <p className="text-xs font-bold text-slate-900">{palette.label}</p>
+                          <p className="text-[11px] text-slate-500">{palette.description}</p>
+                        </div>
+                        <div className="flex items-center gap-1.5">
+                          <span className={`h-6 w-6 rounded-full border border-slate-200 ${swatches.primary}`} />
+                          <span className={`h-6 w-6 rounded-full border border-slate-200 ${swatches.secondary}`} />
+                          <span className={`h-6 w-6 rounded-full border border-slate-200 ${swatches.accent}`} />
+                        </div>
+                      </button>
+                    );
+                  })}
                 </div>
 
-                <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Secondary</p>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={brief.brandColorSecondary || '#020617'}
-                      onChange={(e) => updateBriefField('brandColorSecondary', e.target.value as BriefFormState['brandColorSecondary'])}
-                      className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
-                    />
-                    <input
-                      type="text"
-                      value={brief.brandColorSecondary || ''}
-                      onChange={(e) => updateBriefField('brandColorSecondary', e.target.value as BriefFormState['brandColorSecondary'])}
-                      className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
-                      placeholder="#020617"
-                    />
+                <div className="mt-4 flex items-center justify-between rounded-xl border border-dashed border-slate-300 bg-slate-50/70 px-3 py-2">
+                  <div>
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-slate-500">Custom palette</p>
                   </div>
-                </div>
-
-                <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Accent</p>
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={brief.brandColorAccent || '#f97316'}
-                      onChange={(e) => updateBriefField('brandColorAccent', e.target.value as BriefFormState['brandColorAccent'])}
-                      className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
-                    />
-                    <input
-                      type="text"
-                      value={brief.brandColorAccent || ''}
-                      onChange={(e) => updateBriefField('brandColorAccent', e.target.value as BriefFormState['brandColorAccent'])}
-                      className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
-                      placeholder="#f97316"
-                    />
-                  </div>
-                </div>
-              </div>
-            )}
-            </QuestionBlock>
-
-            <QuestionBlock index={6} title="Included Sections" required>
-            <div className="flex flex-wrap gap-2">
-              {GENERATION_SECTION_OPTIONS.map((option) => {
-                const section = option.value;
-                return (
                   <button
-                    key={section}
                     type="button"
-                    onClick={() => toggleSection(section)}
-                    className={`rounded-full px-4 py-2 text-xs font-medium transition ${brief.sections.includes(section) ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                    onClick={() => setSelectedPaletteId('custom')}
+                    className={
+                      selectedPaletteId === 'custom'
+                        ? 'rounded-full bg-slate-900 px-3 py-1 text-[11px] font-semibold text-white'
+                        : 'rounded-full border border-slate-300 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 hover:bg-slate-100'
+                    }
                   >
-                    {option.label}
+                    {selectedPaletteId === 'custom' ? 'Custom selected' : 'Use custom palette'}
                   </button>
-                );
-              })}
-            </div>
-            </QuestionBlock>
+                </div>
 
-            <QuestionBlock index={7} title="Target Audience">
-            <TextAreaInput
-                value={brief.targetAudience}
-                onChange={(val) => updateBriefField('targetAudience', val)}
-                placeholder="Who is this site trying to reach?"
-            />
-            </QuestionBlock>
+                {selectedPaletteId === 'custom' && (
+                  <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Primary</p>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          title="Primary brand color"
+                          value={brief.brandColor}
+                          onChange={(e) => updateBriefField('brandColor', e.target.value as BriefFormState['brandColor'])}
+                          className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
+                        />
+                        <input
+                          type="text"
+                          value={brief.brandColor}
+                          onChange={(e) => updateBriefField('brandColor', e.target.value as BriefFormState['brandColor'])}
+                          className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
+                          placeholder="#0ea5e9"
+                        />
+                      </div>
+                    </div>
 
-            <QuestionBlock index={8} title="Contact Email">
-            <TextInput
-                value={brief.contactEmail}
-                onChange={(val) => updateBriefField('contactEmail', val)}
-                placeholder="e.g. hello@yourbrand.com"
-                type="email"
-            />
-            </QuestionBlock>
+                    <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Secondary</p>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          title="Secondary brand color"
+                          value={brief.brandColorSecondary || '#020617'}
+                          onChange={(e) => updateBriefField('brandColorSecondary', e.target.value as BriefFormState['brandColorSecondary'])}
+                          className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
+                        />
+                        <input
+                          type="text"
+                          value={brief.brandColorSecondary || ''}
+                          onChange={(e) => updateBriefField('brandColorSecondary', e.target.value as BriefFormState['brandColorSecondary'])}
+                          className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
+                          placeholder="#020617"
+                        />
+                      </div>
+                    </div>
 
-            <QuestionBlock index={9} title="Phone Number">
-            <TextInput
-                value={brief.phoneNumber}
-                onChange={(val) => updateBriefField('phoneNumber', val)}
-                placeholder="e.g. +1 (555) 123-4567"
-            />
-            </QuestionBlock>
+                    <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3">
+                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-slate-500">Accent</p>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="color"
+                          title="Accent brand color"
+                          value={brief.brandColorAccent || '#f97316'}
+                          onChange={(e) => updateBriefField('brandColorAccent', e.target.value as BriefFormState['brandColorAccent'])}
+                          className="h-8 w-8 cursor-pointer rounded-md border border-slate-200 bg-white p-0"
+                        />
+                        <input
+                          type="text"
+                          value={brief.brandColorAccent || ''}
+                          onChange={(e) => updateBriefField('brandColorAccent', e.target.value as BriefFormState['brandColorAccent'])}
+                          className="flex-1 rounded-md border border-slate-200 px-2 py-1 text-[11px] font-mono text-slate-700"
+                          placeholder="#f97316"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </QuestionBlock>
+            </>
+          )}
 
-            <QuestionBlock index={10} title="Social Links">
-            <TextAreaInput
-                value={brief.socialLinks}
-                onChange={(val) => updateBriefField('socialLinks', val)}
-                placeholder="Paste one or more social profile URLs, separated by commas or new lines"
-            />
-            </QuestionBlock>
+          {currentStep === 2 && (
+            <>
+              <QuestionBlock index={7} title="Included Sections" required>
+                <div className="flex flex-wrap gap-2">
+                  {GENERATION_SECTION_OPTIONS.map((option) => {
+                    const section = option.value;
+                    return (
+                      <button
+                        key={section}
+                        type="button"
+                        onClick={() => toggleSection(section)}
+                        className={`rounded-full px-4 py-2 text-xs font-medium transition ${brief.sections.includes(section) ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}`}
+                      >
+                        {option.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </QuestionBlock>
 
-            <QuestionBlock index={11} title="Additional Notes">
-            <TextAreaInput
-                value={brief.additionalNotes}
-                onChange={(val) => updateBriefField('additionalNotes', val)}
-                placeholder="Any specific requests for the AI?"
-            />
-            </QuestionBlock>
+              <QuestionBlock index={8} title="Contact Email">
+                <TextInput
+                  value={brief.contactEmail}
+                  onChange={(val) => updateBriefField('contactEmail', val)}
+                  placeholder="e.g. hello@yourbrand.com"
+                  type="email"
+                />
+              </QuestionBlock>
+
+              <QuestionBlock index={9} title="Phone Number">
+                <TextInput
+                  value={brief.phoneNumber}
+                  onChange={(val) => updateBriefField('phoneNumber', val)}
+                  placeholder="e.g. +1 (555) 123-4567"
+                />
+              </QuestionBlock>
+
+              <QuestionBlock index={10} title="Social Links">
+                <TextAreaInput
+                  value={brief.socialLinks}
+                  onChange={(val) => updateBriefField('socialLinks', val)}
+                  placeholder="Paste one or more social profile URLs, separated by commas or new lines"
+                />
+              </QuestionBlock>
+
+              <QuestionBlock index={11} title="Additional Notes">
+                <TextAreaInput
+                  value={brief.additionalNotes}
+                  onChange={(val) => updateBriefField('additionalNotes', val)}
+                  placeholder="Any specific requests for the AI?"
+                />
+              </QuestionBlock>
+            </>
+          )}
         </div>
 
         {/* Error and Loading */}
         {error && <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs font-medium">{error}</div>}
 
-        <button
-          type="submit"
-          disabled={loading}
-          className="group relative flex w-full items-center justify-center gap-3 rounded-[1.5rem] bg-slate-900 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-black disabled:opacity-50"
-        >
-          {loading ? <FiLoader className="h-5 w-5 animate-spin" /> : <FiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />}
-          {loading ? 'Building your site...' : 'Generate My Website'}
-        </button>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <button
+            type="button"
+            onClick={goToPreviousStep}
+            disabled={currentStep === 0 || loading}
+            className="inline-flex items-center justify-center gap-2 rounded-[1.25rem] border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-400 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            <FiArrowLeft className="h-4 w-4" />
+            Previous
+          </button>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="group relative flex w-full items-center justify-center gap-3 rounded-[1.5rem] bg-slate-900 py-4 text-sm font-bold text-white shadow-xl transition-all hover:bg-black disabled:opacity-50 sm:w-auto sm:min-w-[15rem] sm:px-8"
+          >
+            {loading ? <FiLoader className="h-5 w-5 animate-spin" /> : <FiArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />}
+            {loading ? 'Building your site...' : currentStep === FORM_STEPS.length - 1 ? 'Generate My Website' : 'Continue'}
+          </button>
+        </div>
 
         {loading && (
           <div className="pointer-events-none fixed inset-x-0 bottom-6 flex justify-center">
@@ -612,10 +762,10 @@ export default function PromptForm() {
 
 function QuestionBlock({ index, title, required, children }: { index: number; title: string; required?: boolean; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all hover:shadow-md">
-      <div className="flex items-center gap-2 mb-4">
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-slate-100 text-[10px] font-black text-slate-500">{index}</span>
-        <h3 className="text-sm font-bold text-slate-800">{title} {required && <span className="text-rose-500">*</span>}</h3>
+    <section className="rounded-2xl border border-slate-200 bg-white p-4">
+      <div className="mb-3 flex items-center gap-3">
+        <span className="text-xs font-medium text-slate-400">{String(index).padStart(2, '0')}</span>
+        <h3 className="text-sm font-semibold text-slate-900">{title} {required && <span className="text-rose-500">*</span>}</h3>
       </div>
       {children}
     </section>

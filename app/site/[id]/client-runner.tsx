@@ -164,6 +164,14 @@ function normalizeFormValue(value: FormDataEntryValue | null) {
   return typeof value === 'string' ? value.trim() : '';
 }
 
+function stripInvalidStyleProps(source: string) {
+  return source
+    .replace(/\sstyle\s*=\s*"[^"]*"/g, '')
+    .replace(/\sstyle\s*=\s*'[^']*'/g, '')
+    .replace(/\sstyle\s*=\s*\{\s*"[^"]*"\s*\}/g, '')
+    .replace(/\sstyle\s*=\s*\{\s*'[^']*'\s*\}/g, '');
+}
+
 function applyLogoDisplayMode(content: any) {
   if (!content || typeof content !== 'object') {
     return content;
@@ -404,6 +412,8 @@ export default function ClientRunner({ code, content, siteId }: Props) {
       normalized = normalized
         .replace(/\s+animate-\[[^\]]*\]/g, '')
         .replace(/opacity-0/g, 'opacity-100');
+
+      normalized = stripInvalidStyleProps(normalized);
 
       normalized = normalized.replace(/icon\s*:\s*'[\s\S]*?'/g, "icon: ''");
 

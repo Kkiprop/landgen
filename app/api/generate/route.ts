@@ -251,7 +251,7 @@ import {
   hashAdminPassword,
 } from '../../../lib/site-admin';
 import { ensureSiteInquiryStore } from '../../../lib/site-inquiries';
-import { REACT_VITE_OUTPUT_KIND, syncReactViteGeneratedSite } from '../../../lib/generated-site';
+import { REACT_VITE_OUTPUT_KIND, syncReactViteGeneratedSite, type GeneratedReactViteArtifacts, type GeneratedSectionArtifact } from '../../../lib/generated-site';
 
 import { parseUserSessionValue, getUserCookieName } from '../../../lib/user-session';
 import { addGeneratedSiteToUser, getUserById } from '../../../lib/user-auth';
@@ -2420,6 +2420,7 @@ Tailwind implementation rules:
 - Prefer rounded-2xl or rounded-3xl, layered shadows, borders, and surface contrast over generic flat boxes.
 - Avoid relying on the generic container class if a clearer max-width shell makes the layout more intentional.
 - Avoid inline style objects except when truly necessary for dynamic backgroundImage values. Prefer regular img elements and Tailwind utilities for presentation.
+- Never use string-valued style props such as style="..." or style={'...'} in JSX. If a style prop is necessary, it must be a real object expression.
 - Prefer semantic, static sections over interactive UI that needs client state. Do not create menus, tabs, accordions, or carousels that require useState unless the brief clearly demands them.
 - Do not invent fake hooks, custom useState shims, or pseudo-React state helpers.
 - Do not generate a huge hard-coded defaultContent object. Bind directly to the provided content prop and use only small inline fallbacks for individual fields when needed.
@@ -2678,6 +2679,142 @@ async function getGeneratedFragmentSyntaxFailure(source: string) {
   }
 }
 
+function componentNameForSection(section: RequestedGenerationSection) {
+  switch (section) {
+    case 'howItWorks':
+      return 'HowItWorksSection';
+    case 'primaryCta':
+      return 'PrimaryCtaSection';
+    default:
+      return `${section.charAt(0).toUpperCase()}${section.slice(1)}Section`;
+  }
+}
+
+function looksSuspiciouslyIncompleteFragment(source: string) {
+  const normalized = stripJsxFragmentWrappers(source);
+
+  return !normalized.includes('<') || /\.\.\.\s*$/.test(normalized);
+}
+
+async function repairGeminiSectionFragment(
+  section: RequestedGenerationSection,
+  malformedSource: string,
+  failureReason: string,
+  brief: GenerationBrief | null,
+  requestedSections: RequestedGenerationSection[],
+  contentSnapshot: LandingPageContent
+) {
+  const structuredBrief = brief
+    ? JSON.stringify(
+        {
+          ...brief,
+          selectedSections: requestedSections,
+        },
+        null,
+        2
+      )
+    : 'null';
+
+  const repaired = await callGeminiText(`You repair malformed JSX fragments for a React Vite landing-page generator.
+Return ONLY valid JSX wrapped in one fragment like <>...</>.
+Do not include imports, exports, markdown fences, explanations, or helper functions.
+
+Rules:
+- Keep this fragment scoped to the ${section} section only.
+- Preserve the existing visual direction and as much wording as possible.
+- Use the content prop as the source of truth.
+- Keep the markup presentational, mobile responsive, and Tailwind-friendly.
+- Do not add custom JavaScript logic, hooks, submit handlers, or external URLs.
+
+Failure reason:
+${failureReason}
+
+Structured brief:
+${structuredBrief}
+
+Requested sections:
+${requestedSections.length > 0 ? requestedSections.join(', ') : 'No explicit section list was provided.'}
+
+Structured content draft:
+${JSON.stringify(buildSelectedRuntimeContent(contentSnapshot, brief, [section]), null, 2)}
+
+Malformed fragment:
+${malformedSource}`);
+
+  return normalizeGeneratedComponentSource(repaired);
+}
+
+async function callGeminiSectionArtifacts(
+  userPrompt: string,
+  profile: IndustryProfile,
+  inspirationReferences: GeneratedSiteInspirationReference[],
+  researchReferences: GeneratedSiteResearchReference[],
+  designPlan: GeneratedSiteDesignPlan,
+  selectedSectionDesigns: GeneratedSiteSectionDesignSelection[],
+  brief: GenerationBrief | null,
+  requestedSections: RequestedGenerationSection[],
+  contentSnapshot: LandingPageContent
+): Promise<GeneratedReactViteArtifacts | null> {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return null;
+  }
+
+  const bodySections = resolveComponentSections(contentSnapshot, requestedSections);
+  const sections: GeneratedSectionArtifact[] = [];
+
+  for (const section of bodySections) {
+    const initial = normalizeGeneratedComponentSource(
+      await callGeminiText(
+        buildGeminiSectionPrompt(
+          userPrompt,
+          profile,
+          inspirationReferences,
+          researchReferences,
+          designPlan,
+          selectedSectionDesigns,
+          brief,
+          requestedSections,
+          contentSnapshot,
+          section
+        )
+      )
+    );
+
+    const initialSyntaxFailure = await getGeneratedFragmentSyntaxFailure(initial);
+    const fragmentSource =
+      initialSyntaxFailure || looksSuspiciouslyIncompleteFragment(initial)
+        ? normalizeGeneratedComponentSource(
+            await repairGeminiSectionFragment(
+              section,
+              initial,
+              initialSyntaxFailure
+                ? `The fragment failed JSX parsing: ${initialSyntaxFailure}`
+                : 'The fragment looked structurally incomplete.',
+              brief,
+              requestedSections,
+              contentSnapshot
+            )
+          )
+        : initial;
+
+    const repairedSyntaxFailure = await getGeneratedFragmentSyntaxFailure(fragmentSource);
+    if (repairedSyntaxFailure) {
+      throw new Error(`Generated ${section} fragment failed JSX parsing: ${repairedSyntaxFailure}`);
+    }
+
+    sections.push({
+      section,
+      componentName: componentNameForSection(section),
+      source: stripJsxFragmentWrappers(fragmentSource),
+    });
+  }
+
+  return {
+    sections,
+  };
+}
+
 function buildGeminiSectionPrompt(
   userPrompt: string,
   profile: IndustryProfile,
@@ -2719,6 +2856,9 @@ Rules:
 - Use the content prop directly as the source of truth.
 - Keep the section visually impressive, mobile responsive, and aligned with the approved design plan.
 - Use the single selected design reference for this section as the primary composition and styling cue.
+- This fragment will be saved into src/components/sections/${componentNameForSection(section)}.tsx inside a React Vite app, so keep it production-like and component-ready.
+- Use semantic HTML elements plus Tailwind classes only inside the fragment. Do not reference imported UI primitives such as Button, Card, Input, Textarea, or Badge in the fragment itself.
+- Never emit string-valued style props. If you need a style prop, it must be a JSX object like style={{ backgroundImage: ... }}.
 - If this is the contact section, include a real HTML form with standard field names: name, email and/or phone, and message.
 - Use Tailwind className values.
 - If images exist in the content for this section, bind to them directly.
@@ -3563,6 +3703,21 @@ export async function POST(req: NextRequest) {
       requestedSections
     );
 
+    const viteArtifacts = await callGeminiSectionArtifacts(
+      userPrompt,
+      industryProfile,
+      inspirationReferences,
+      researchReferences,
+      designPlan,
+      selectedSectionDesigns,
+      brief,
+      requestedSections,
+      runtimeContentWithUserImages
+    ).catch((error) => {
+      console.error('Gemini section component generation failed', error);
+      return null;
+    });
+
     // Create the initial admin user for this site using the signed-in user's credentials
     // Use the real password from the user session if available (requires password to be present in session payload)
     let realPassword = undefined;
@@ -3600,6 +3755,8 @@ export async function POST(req: NextRequest) {
         framework: 'react-vite',
         appEntry: 'src/App.tsx',
         blocksEntry: 'src/blocks.tsx',
+        pageEntry: 'src/pages/LandingPage.tsx',
+        sectionsDir: 'src/components/sections',
       },
       owner: {
         userId: userSession.userId,
@@ -3618,7 +3775,7 @@ export async function POST(req: NextRequest) {
           research: researchReferences.length > 0,
           designPlan: Boolean(designPlan.summary),
           sectionGeneration: true,
-          validation: false,
+          validation: Boolean(viteArtifacts?.sections.length),
         },
         requestedSections,
         optionalSections: {
@@ -3657,7 +3814,7 @@ export async function POST(req: NextRequest) {
     );
 
     await fs.writeFile(contentPath, JSON.stringify(content, null, 2), 'utf8');
-    await syncReactViteGeneratedSite(stagingDir, content, generatedMeta);
+    await syncReactViteGeneratedSite(stagingDir, content, generatedMeta, viteArtifacts || undefined);
 
   await ensureDir(GENERATED_ROOT);
   await fs.rename(stagingDir, siteDir);

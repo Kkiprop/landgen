@@ -39,6 +39,34 @@ interface GeneratedFile {
   content: string;
 }
 
+export interface GeneratedSectionArtifact {
+  section: string;
+  componentName: string;
+  source: string;
+}
+
+export interface GeneratedReactViteArtifacts {
+  sections: GeneratedSectionArtifact[];
+}
+
+const GENERATED_BODY_SECTION_IDS = [
+  'hero',
+  'about',
+  'services',
+  'howItWorks',
+  'team',
+  'stats',
+  'logos',
+  'testimonials',
+  'portfolio',
+  'pricing',
+  'faq',
+  'primaryCta',
+  'contact',
+] as const;
+
+type GeneratedBodySectionId = (typeof GENERATED_BODY_SECTION_IDS)[number];
+
 const DEFAULT_THEME: GeneratedSiteTheme = {
   name: 'Atlas',
   colors: {
@@ -268,11 +296,14 @@ export function deriveRenderableSections(
     .map((section) => normalizeSectionId(section))
     .filter((section): section is string => enabled.has(section));
 
-  const ordered = orderedFromAdmin.length > 0
+  const selected = orderedFromAdmin.length > 0
     ? orderedFromAdmin
     : requested.length > 0
       ? requested
       : [...DEFAULT_SECTION_ORDER];
+
+  const selectedSet = new Set(selected);
+  const ordered = DEFAULT_SECTION_ORDER.filter((section) => selectedSet.has(section));
   const resolved: string[] = [];
 
   for (const section of ordered) {
@@ -1223,6 +1254,7 @@ export default function App() {
 function buildMainSource() {
   return withTrailingNewline(`import ReactDOM from 'react-dom/client';
 import App from './App';
+import './index.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(<App />);
 `);
@@ -1242,11 +1274,17 @@ function buildPackageJson(siteDir: string) {
     dependencies: {
       react: '^18.3.1',
       'react-dom': '^18.3.1',
+      'react-icons': '^5.4.0',
+      '@radix-ui/react-slot': '^1.1.1',
+      'class-variance-authority': '^0.7.1',
     },
     devDependencies: {
       '@types/react': '^18.3.12',
       '@types/react-dom': '^18.3.1',
       '@vitejs/plugin-react': '^4.3.4',
+      autoprefixer: '^10.4.20',
+      postcss: '^8.4.49',
+      tailwindcss: '^3.4.16',
       typescript: '^5.6.3',
       vite: '^5.4.11',
     },
@@ -1270,11 +1308,17 @@ function buildIndexHtml() {
 }
 
 function buildViteConfig() {
-  return withTrailingNewline(`import { defineConfig } from 'vite';
+  return withTrailingNewline(`import path from 'path';
+import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(__dirname, './src'),
+    },
+  },
 });
 `);
 }
@@ -1297,28 +1341,832 @@ function buildTsConfig() {
       isolatedModules: true,
       noEmit: true,
       jsx: 'react-jsx',
+      baseUrl: '.',
+      paths: {
+        '@/*': ['./src/*'],
+      },
     },
     include: ['src'],
   }, null, 2));
 }
 
-function buildGeneratedFiles(siteDir: string, previewContent: PreviewContent): GeneratedFile[] {
+function indentLines(value: string, spaces: number) {
+  const prefix = ' '.repeat(spaces);
+
+  return value
+    .split('\n')
+    .map((line) => (line ? `${prefix}${line}` : line))
+    .join('\n');
+}
+
+function isGeneratedBodySectionId(value: string): value is GeneratedBodySectionId {
+  return GENERATED_BODY_SECTION_IDS.includes(value as GeneratedBodySectionId);
+}
+
+function componentNameForSection(section: string) {
+  if (section === 'howItWorks') return 'HowItWorksSection';
+  if (section === 'primaryCta') return 'PrimaryCtaSection';
+  return `${section.charAt(0).toUpperCase()}${section.slice(1)}Section`;
+}
+
+function blockNameForSection(section: string) {
+  return componentNameForSection(section).replace(/Section$/, 'Block');
+}
+
+function getRenderableBodySections(previewContent: PreviewContent): GeneratedBodySectionId[] {
+  const ordered = Array.isArray(previewContent.selectedSections) && previewContent.selectedSections.length > 0
+    ? previewContent.selectedSections
+    : [...GENERATED_BODY_SECTION_IDS];
+
+  const filtered = ordered.filter(isGeneratedBodySectionId);
+  return filtered.length > 0 ? filtered : ['hero', 'about', 'contact'];
+}
+
+function buildPostcssConfigSource() {
+  return withTrailingNewline(`export default {
+  plugins: {
+    tailwindcss: {},
+    autoprefixer: {},
+  },
+};
+`);
+}
+
+function buildTailwindConfigSource() {
+  return withTrailingNewline(`/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{ts,tsx}'],
+  theme: {
+    extend: {
+      colors: {
+        border: 'var(--border)',
+        input: 'var(--input)',
+        ring: 'var(--ring)',
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        primary: {
+          DEFAULT: 'var(--primary)',
+          foreground: 'var(--primary-foreground)',
+        },
+        secondary: {
+          DEFAULT: 'var(--secondary)',
+          foreground: 'var(--secondary-foreground)',
+        },
+        destructive: {
+          DEFAULT: 'var(--destructive)',
+          foreground: 'var(--destructive-foreground)',
+        },
+        muted: {
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
+        },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-foreground)',
+        },
+        card: {
+          DEFAULT: 'var(--card)',
+          foreground: 'var(--card-foreground)',
+        },
+      },
+      borderRadius: {
+        lg: 'var(--radius)',
+        md: 'calc(var(--radius) - 2px)',
+        sm: 'calc(var(--radius) - 4px)',
+      },
+      boxShadow: {
+        soft: '0 24px 70px rgba(15, 23, 42, 0.12)',
+      },
+    },
+  },
+  plugins: [],
+};
+`);
+}
+
+function buildGeneratedUtilsSource() {
+  return withTrailingNewline(`export function cn(...inputs: Array<string | undefined | null | false>) {
+  return inputs.filter(Boolean).join(' ');
+}
+`);
+}
+
+function buildGeneratedIconsSource() {
+  return withTrailingNewline(`import {
+  FiArrowRight,
+  FiAward,
+  FiBarChart2,
+  FiBriefcase,
+  FiCheckCircle,
+  FiChevronDown,
+  FiChevronRight,
+  FiClock,
+  FiGlobe,
+  FiLayers,
+  FiMail,
+  FiMapPin,
+  FiPhone,
+  FiPlay,
+  FiShield,
+  FiStar,
+  FiSun,
+  FiTrendingUp,
+  FiUsers,
+  FiZap,
+} from 'react-icons/fi';
+
+export const Icons = {
+  fi: {
+    FiArrowRight,
+    FiAward,
+    FiBarChart2,
+    FiBriefcase,
+    FiCheckCircle,
+    FiChevronDown,
+    FiChevronRight,
+    FiClock,
+    FiGlobe,
+    FiLayers,
+    FiMail,
+    FiMapPin,
+    FiPhone,
+    FiPlay,
+    FiShield,
+    FiStar,
+    FiSun,
+    FiTrendingUp,
+    FiUsers,
+    FiZap,
+  },
+};
+`);
+}
+
+function buildGeneratedThemeSource() {
+  return withTrailingNewline(`import type { CSSProperties } from 'react';
+import type { SiteTheme } from '@/site/site-data';
+
+export function buildThemeStyle(theme: SiteTheme): CSSProperties {
+  return {
+    '--site-canvas': theme.colors.canvas,
+    '--site-panel': theme.colors.panel,
+    '--site-panel-alt': theme.colors.panelAlt,
+    '--site-ink': theme.colors.ink,
+    '--site-muted': theme.colors.muted,
+    '--site-accent': theme.colors.accent,
+    '--site-accent-strong': theme.colors.accentStrong,
+    '--site-line': theme.colors.line,
+    '--site-inverse': theme.colors.inverse,
+    '--site-overlay': theme.colors.overlay,
+    '--site-heading-font': theme.typography.heading,
+    '--site-body-font': theme.typography.body,
+  } as CSSProperties;
+}
+`);
+}
+
+function buildGeneratedUiButtonSource() {
+  return withTrailingNewline(`import * as React from 'react';
+import { Slot } from '@radix-ui/react-slot';
+import { cva } from 'class-variance-authority';
+
+import { cn } from '@/lib/utils';
+
+const buttonVariants = cva(
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0',
+  {
+    variants: {
+      variant: {
+        default: 'bg-primary text-primary-foreground shadow hover:opacity-90',
+        destructive: 'bg-destructive text-destructive-foreground shadow-sm hover:opacity-90',
+        outline: 'border border-input bg-transparent shadow-sm hover:bg-accent hover:text-accent-foreground',
+        secondary: 'bg-secondary text-secondary-foreground shadow-sm hover:opacity-90',
+        ghost: 'hover:bg-accent hover:text-accent-foreground',
+        link: 'text-primary underline-offset-4 hover:underline',
+      },
+      size: {
+        default: 'h-9 px-4 py-2',
+        sm: 'h-8 rounded-md px-3 text-xs',
+        lg: 'h-10 rounded-md px-8',
+        icon: 'h-9 w-9',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+      size: 'default',
+    },
+  }
+);
+
+const Button = React.forwardRef<any, any>(({ className, variant, size, asChild = false, ...props }, ref) => {
+  const Comp = asChild ? Slot : 'button';
+  return <Comp className={cn(buttonVariants({ variant, size, className }))} ref={ref} {...props} />;
+});
+
+Button.displayName = 'Button';
+
+export { Button, buttonVariants };
+`);
+}
+
+function buildGeneratedUiCardSource() {
+  return withTrailingNewline(`import * as React from 'react';
+
+import { cn } from '@/lib/utils';
+
+const Card = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('rounded-xl border bg-card text-card-foreground shadow', className)} {...props} />
+));
+Card.displayName = 'Card';
+
+const CardHeader = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('flex flex-col space-y-1.5 p-6', className)} {...props} />
+));
+CardHeader.displayName = 'CardHeader';
+
+const CardTitle = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('font-semibold leading-none tracking-tight', className)} {...props} />
+));
+CardTitle.displayName = 'CardTitle';
+
+const CardDescription = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('text-sm text-muted-foreground', className)} {...props} />
+));
+CardDescription.displayName = 'CardDescription';
+
+const CardContent = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('p-6 pt-0', className)} {...props} />
+));
+CardContent.displayName = 'CardContent';
+
+const CardFooter = React.forwardRef<any, any>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn('flex items-center p-6 pt-0', className)} {...props} />
+));
+CardFooter.displayName = 'CardFooter';
+
+export { Card, CardHeader, CardFooter, CardTitle, CardDescription, CardContent };
+`);
+}
+
+function buildGeneratedUiBadgeSource() {
+  return withTrailingNewline(`import { cva } from 'class-variance-authority';
+
+import { cn } from '@/lib/utils';
+
+const badgeVariants = cva(
+  'inline-flex items-center rounded-md border px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+  {
+    variants: {
+      variant: {
+        default: 'border-transparent bg-primary text-primary-foreground shadow hover:opacity-80',
+        secondary: 'border-transparent bg-secondary text-secondary-foreground hover:opacity-80',
+        destructive: 'border-transparent bg-destructive text-destructive-foreground shadow hover:opacity-80',
+        outline: 'text-foreground',
+      },
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  }
+);
+
+function Badge({ className, variant, ...props }: any) {
+  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
+}
+
+export { Badge, badgeVariants };
+`);
+}
+
+function buildGeneratedUiInputSource() {
+  return withTrailingNewline(`import * as React from 'react';
+
+import { cn } from '@/lib/utils';
+
+const Input = React.forwardRef<any, any>(({ className, type, ...props }, ref) => {
+  return (
+    <input
+      type={type}
+      className={cn(
+        'flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+        className
+      )}
+      ref={ref}
+      {...props}
+    />
+  );
+});
+
+Input.displayName = 'Input';
+
+export { Input };
+`);
+}
+
+function buildGeneratedUiTextareaSource() {
+  return withTrailingNewline(`import * as React from 'react';
+
+import { cn } from '@/lib/utils';
+
+const Textarea = React.forwardRef<any, any>(({ className, ...props }, ref) => {
+  return (
+    <textarea
+      className={cn(
+        'flex min-h-[60px] w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+        className
+      )}
+      ref={ref}
+      {...props}
+    />
+  );
+});
+
+Textarea.displayName = 'Textarea';
+
+export { Textarea };
+`);
+}
+
+function buildGeneratedNavbarSource() {
+  return withTrailingNewline(`import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import type { SiteContent } from '@/site/site-data';
+
+function hasText(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function logoNode(name: string | undefined, imageUrl: string | undefined) {
+  if (hasText(imageUrl)) {
+    return <img src={imageUrl} alt={name || 'Brand logo'} className='h-10 w-auto rounded-md object-contain' />;
+  }
+
+  return <span className='text-lg font-semibold tracking-tight text-foreground'>{name || 'Brand'}</span>;
+}
+
+export function SiteNavbar({ content }: { content: SiteContent }) {
+  const links = Array.isArray(content?.nav?.links) ? content.nav.links.filter(Boolean) : [];
+  const cta = content?.nav?.cta;
+  const badge = content?.hero?.badge || content?.primaryCta?.label;
+
+  return (
+    <header id='top' className='sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8'>
+      <div className='mx-auto max-w-6xl'>
+        <Card className='border-white/40 bg-background/85 shadow-soft backdrop-blur'>
+          <div className='flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between lg:p-5'>
+            <div className='flex items-center gap-3'>
+              <a href='#hero' className='inline-flex items-center gap-3'>
+                {logoNode(content?.nav?.logoText || content?.footer?.logoText, content?.nav?.logoImageUrl || content?.footer?.logoImageUrl)}
+              </a>
+              {hasText(badge) ? <Badge variant='outline' className='hidden md:inline-flex'>{badge}</Badge> : null}
+            </div>
+            <div className='flex flex-col gap-3 lg:flex-row lg:items-center'>
+              <nav className='flex flex-wrap gap-3 text-sm text-muted-foreground'>
+                {links.map((link: any, index: number) => (
+                  <a key={index} href={link?.href || '#contact'} className='rounded-full px-3 py-2 transition hover:bg-accent hover:text-accent-foreground'>
+                    {link?.label || 'Section'}
+                  </a>
+                ))}
+              </nav>
+              {cta?.label ? (
+                <Button asChild>
+                  <a href={cta?.href || '#contact'}>{cta.label}</a>
+                </Button>
+              ) : null}
+            </div>
+          </div>
+        </Card>
+      </div>
+    </header>
+  );
+}
+`);
+}
+
+function buildGeneratedFooterSource() {
+  return withTrailingNewline(`import { Card } from '@/components/ui/card';
+import type { SiteContent } from '@/site/site-data';
+
+function hasText(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function logoNode(name: string | undefined, imageUrl: string | undefined) {
+  if (hasText(imageUrl)) {
+    return <img src={imageUrl} alt={name || 'Brand logo'} className='h-10 w-auto rounded-md object-contain' />;
+  }
+
+  return <span className='text-lg font-semibold tracking-tight text-foreground'>{name || 'Brand'}</span>;
+}
+
+export function SiteFooter({ content }: { content: SiteContent }) {
+  const links = Array.isArray(content?.footer?.navLinks) ? content.footer.navLinks : [];
+
+  return (
+    <footer className='px-4 pb-8 pt-10 sm:px-6 lg:px-8'>
+      <div className='mx-auto max-w-6xl'>
+        <Card className='border-border/70 bg-card/90'>
+          <div className='flex flex-col gap-6 p-6 lg:flex-row lg:items-start lg:justify-between'>
+            <div className='space-y-3'>
+              {logoNode(content?.footer?.logoText || content?.nav?.logoText, content?.footer?.logoImageUrl || content?.nav?.logoImageUrl)}
+              {hasText(content?.footer?.extraText) ? <p className='max-w-xl text-sm leading-6 text-muted-foreground'>{content.footer.extraText}</p> : null}
+            </div>
+            <div className='flex flex-wrap gap-3 text-sm text-muted-foreground'>
+              {links.map((link: any, index: number) => (
+                <a key={index} href={link?.href || '#hero'} className='rounded-full px-3 py-2 transition hover:bg-accent hover:text-accent-foreground'>
+                  {link?.label || 'Link'}
+                </a>
+              ))}
+            </div>
+          </div>
+        </Card>
+      </div>
+    </footer>
+  );
+}
+`);
+}
+
+function buildUseSelectedSectionsHookSource() {
+  return withTrailingNewline(`import type { SiteContent, SiteSectionId } from '@/site/site-data';
+
+export function useSelectedSections(content: SiteContent, availableSections: SiteSectionId[]) {
+  const selected = Array.isArray(content.selectedSections) && content.selectedSections.length > 0
+    ? content.selectedSections.filter((sectionId): sectionId is SiteSectionId => availableSections.includes(sectionId as SiteSectionId))
+    : availableSections;
+
+  return selected.length > 0 ? selected : availableSections;
+}
+`);
+}
+
+function buildGeneratedSectionComponentSource(artifact: GeneratedSectionArtifact) {
+  return withTrailingNewline(`import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Icons } from '@/lib/icons';
+import type { SiteContent, SiteTheme } from '@/site/site-data';
+
+interface Props {
+  content: SiteContent;
+  theme: SiteTheme;
+}
+
+export function ${artifact.componentName}({ content, theme }: Props) {
+  void theme;
+  void Badge;
+  void Button;
+  void Card;
+  void CardContent;
+  void CardDescription;
+  void CardFooter;
+  void CardHeader;
+  void CardTitle;
+  void Input;
+  void Textarea;
+  void Icons;
+
+  return (
+    <>
+${indentLines(artifact.source.trim(), 6)}
+    </>
+  );
+}
+
+export default ${artifact.componentName};
+`);
+}
+
+function buildFallbackSectionComponentSource(section: GeneratedBodySectionId) {
+  const componentName = componentNameForSection(section);
+  const blockName = blockNameForSection(section);
+
+  return withTrailingNewline(`import { ${blockName} } from '@/blocks';
+import type { SiteContent, SiteTheme } from '@/site/site-data';
+
+interface Props {
+  content: SiteContent;
+  theme: SiteTheme;
+}
+
+export function ${componentName}({ content, theme }: Props) {
+  return <${blockName} content={content} theme={theme} />;
+}
+
+export default ${componentName};
+`);
+}
+
+function buildSectionRegistrySource(bodySections: GeneratedBodySectionId[], artifacts?: GeneratedReactViteArtifacts) {
+  const imports = bodySections
+    .map((section) => {
+      const artifact = artifacts?.sections.find((item) => item.section === section);
+      const componentName = artifact?.componentName || componentNameForSection(section);
+      return `import { ${componentName} } from '@/components/sections/${componentName}';`;
+    })
+    .join('\n');
+
+  const entries = bodySections
+    .map((section) => {
+      const artifact = artifacts?.sections.find((item) => item.section === section);
+      const componentName = artifact?.componentName || componentNameForSection(section);
+      return `  ${section}: ${componentName},`;
+    })
+    .join('\n');
+
+  return withTrailingNewline(`${imports}
+import type { SiteSectionId } from '@/site/site-data';
+
+export const sectionRegistry: Partial<Record<SiteSectionId, any>> = {
+${entries}
+};
+`);
+}
+
+function buildLandingPageSource(bodySections: GeneratedBodySectionId[]) {
+  return withTrailingNewline(`import { SiteFooter } from '@/components/layout/SiteFooter';
+import { SiteNavbar } from '@/components/layout/SiteNavbar';
+import { buildThemeStyle } from '@/lib/theme';
+import { useSelectedSections } from '@/hooks/useSelectedSections';
+import { sectionRegistry } from '@/site/section-registry';
+import { siteContent, siteTheme } from '@/site/site-data';
+
+const DEFAULT_SECTIONS = ${JSON.stringify(bodySections, null, 2)};
+
+export default function LandingPage() {
+  const orderedSections = useSelectedSections(siteContent, DEFAULT_SECTIONS);
+
+  return (
+    <div className='theme-root min-h-screen bg-background text-foreground' style={buildThemeStyle(siteTheme)}>
+      <div className='pointer-events-none absolute inset-x-0 top-0 -z-10 h-[32rem] bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.45),transparent_55%)]' />
+      <SiteNavbar content={siteContent} />
+      <main className='pb-10 pt-6'>
+        {orderedSections.map((sectionId) => {
+          const Section = sectionRegistry[sectionId];
+          return Section ? <Section key={sectionId} content={siteContent} theme={siteTheme} /> : null;
+        })}
+      </main>
+      <SiteFooter content={siteContent} />
+    </div>
+  );
+}
+`);
+}
+
+function buildGeneratedAppSource() {
+  return withTrailingNewline(`import LandingPage from '@/pages/LandingPage';
+
+export default function App() {
+  return <LandingPage />;
+}
+`);
+}
+
+function buildIndexCssSource() {
+  return withTrailingNewline(`@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --radius: 1rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--site-canvas, #f4efe6);
+  color: var(--site-ink, #1d1a17);
+  font-family: var(--site-body-font, 'Segoe UI', sans-serif);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.theme-root {
+  --background: var(--site-canvas);
+  --foreground: var(--site-ink);
+  --card: color-mix(in srgb, var(--site-panel) 92%, white);
+  --card-foreground: var(--site-ink);
+  --primary: var(--site-accent);
+  --primary-foreground: var(--site-inverse);
+  --secondary: color-mix(in srgb, var(--site-panel-alt) 82%, white);
+  --secondary-foreground: var(--site-ink);
+  --muted: color-mix(in srgb, var(--site-panel-alt) 68%, white);
+  --muted-foreground: var(--site-muted);
+  --accent: color-mix(in srgb, var(--site-accent) 12%, white);
+  --accent-foreground: var(--site-accent-strong);
+  --destructive: #b91c1c;
+  --destructive-foreground: #fff;
+  --border: color-mix(in srgb, var(--site-line) 86%, white);
+  --input: color-mix(in srgb, var(--site-line) 88%, white);
+  --ring: color-mix(in srgb, var(--site-accent) 60%, white);
+  background:
+    radial-gradient(circle at top center, color-mix(in srgb, var(--site-accent) 12%, transparent) 0, transparent 32%),
+    linear-gradient(180deg, var(--site-canvas) 0%, color-mix(in srgb, var(--site-canvas) 92%, white) 100%);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+`);
+}
+
+function buildSiteDataReExportSource() {
+  return withTrailingNewline(`export * from '../site-data';
+`);
+}
+
+function buildArtifactBlocksModuleSource(artifacts: GeneratedReactViteArtifacts) {
+  const artifactMap = new Map(artifacts.sections.map((item) => [item.section, item]));
+  const bodyBlocks = GENERATED_BODY_SECTION_IDS.map((section) => {
+    const artifact = artifactMap.get(section);
+    const blockName = blockNameForSection(section);
+
+    if (!artifact) {
+      return withTrailingNewline(`export function ${blockName}() {
+  return null;
+}
+`);
+    }
+
+    return withTrailingNewline(`export function ${blockName}({ content, theme }: { content: SiteContent; theme: SiteTheme }) {
+  void theme;
+
+  return (
+    <>
+${indentLines(artifact.source.trim(), 6)}
+    </>
+  );
+}
+`);
+  }).join('\n');
+
+  return withTrailingNewline(`import type { CSSProperties } from 'react';
+import type { SiteContent, SiteTheme } from './site-data';
+
+function hasText(value: unknown): value is string {
+  return typeof value === 'string' && value.trim().length > 0;
+}
+
+function logoNode(name: string | undefined, imageUrl: string | undefined, className = 'text-lg font-semibold tracking-tight') {
+  if (hasText(imageUrl)) {
+    return <img src={imageUrl} alt={name || 'Brand logo'} className='h-10 w-auto rounded-md object-contain' />;
+  }
+
+  return <span className={className}>{name || 'Brand'}</span>;
+}
+
+export function buildThemeStyle(theme: SiteTheme): CSSProperties {
+  return {
+    '--site-canvas': theme.colors.canvas,
+    '--site-panel': theme.colors.panel,
+    '--site-panel-alt': theme.colors.panelAlt,
+    '--site-ink': theme.colors.ink,
+    '--site-muted': theme.colors.muted,
+    '--site-accent': theme.colors.accent,
+    '--site-accent-strong': theme.colors.accentStrong,
+    '--site-line': theme.colors.line,
+    '--site-inverse': theme.colors.inverse,
+    '--site-overlay': theme.colors.overlay,
+    '--site-heading-font': theme.typography.heading,
+    '--site-body-font': theme.typography.body,
+  } as CSSProperties;
+}
+
+export function isSectionVisible(content: SiteContent, sectionId: string) {
+  switch (sectionId) {
+    case 'nav':
+      return Boolean(hasText(content?.nav?.logoText) || hasText(content?.nav?.logoImageUrl) || content?.nav?.links?.length);
+    case 'footer':
+      return Boolean(hasText(content?.footer?.logoText) || hasText(content?.footer?.logoImageUrl) || content?.footer?.navLinks?.length);
+    default:
+      return true;
+  }
+}
+
+export function NavBlock({ content }: { content: SiteContent; theme: SiteTheme }) {
+  return (
+    <header id='top' className='sticky top-0 z-30 px-4 pt-4 sm:px-6 lg:px-8'>
+      <div className='mx-auto max-w-6xl rounded-[24px] border border-white/40 bg-white/85 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur'>
+        <div className='flex flex-col gap-4 p-4 lg:flex-row lg:items-center lg:justify-between lg:p-5'>
+          <a href='#hero' className='inline-flex items-center gap-3'>
+            {logoNode(content?.nav?.logoText || content?.footer?.logoText, content?.nav?.logoImageUrl || content?.footer?.logoImageUrl)}
+          </a>
+          <nav className='flex flex-wrap gap-3 text-sm text-slate-600'>
+            {(content?.nav?.links || []).map((link: any, index: number) => (
+              <a key={index} href={link?.href || '#contact'} className='rounded-full px-3 py-2 transition hover:bg-slate-100 hover:text-slate-900'>
+                {link?.label || 'Section'}
+              </a>
+            ))}
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+${bodyBlocks}
+
+export function FooterBlock({ content }: { content: SiteContent; theme: SiteTheme }) {
+  return (
+    <footer className='px-4 pb-8 pt-10 sm:px-6 lg:px-8'>
+      <div className='mx-auto max-w-6xl rounded-[24px] border border-white/40 bg-white/85 shadow-[0_24px_70px_rgba(15,23,42,0.12)] backdrop-blur'>
+        <div className='flex flex-col gap-6 p-6 lg:flex-row lg:items-start lg:justify-between'>
+          <div className='space-y-3'>
+            {logoNode(content?.footer?.logoText || content?.nav?.logoText, content?.footer?.logoImageUrl || content?.nav?.logoImageUrl)}
+            {hasText(content?.footer?.extraText) ? <p className='max-w-xl text-sm leading-6 text-slate-600'>{content.footer.extraText}</p> : null}
+          </div>
+          <div className='flex flex-wrap gap-3 text-sm text-slate-600'>
+            {(content?.footer?.navLinks || []).map((link: any, index: number) => (
+              <a key={index} href={link?.href || '#hero'} className='rounded-full px-3 py-2 transition hover:bg-slate-100 hover:text-slate-900'>
+                {link?.label || 'Link'}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
+`);
+}
+
+function buildGeneratedFiles(
+  siteDir: string,
+  previewContent: PreviewContent,
+  artifacts?: GeneratedReactViteArtifacts
+): GeneratedFile[] {
+  const bodySections = getRenderableBodySections(previewContent);
+  const sectionFiles = bodySections.map((section) => {
+    const artifact = artifacts?.sections.find((item) => item.section === section);
+    const componentName = artifact?.componentName || componentNameForSection(section);
+
+    return {
+      relativePath: path.join('src', 'components', 'sections', `${componentName}.tsx`),
+      content: artifact ? buildGeneratedSectionComponentSource(artifact) : buildFallbackSectionComponentSource(section),
+    } satisfies GeneratedFile;
+  });
+
   return [
     { relativePath: 'package.json', content: buildPackageJson(siteDir) },
     { relativePath: 'index.html', content: buildIndexHtml() },
+    { relativePath: 'postcss.config.js', content: buildPostcssConfigSource() },
+    { relativePath: 'tailwind.config.js', content: buildTailwindConfigSource() },
     { relativePath: 'tsconfig.json', content: buildTsConfig() },
     { relativePath: 'vite.config.ts', content: buildViteConfig() },
     { relativePath: path.join('src', 'main.tsx'), content: buildMainSource() },
-    { relativePath: path.join('src', 'App.tsx'), content: buildAppSource() },
-    { relativePath: path.join('src', 'blocks.tsx'), content: buildBlocksModuleSource() },
+    { relativePath: path.join('src', 'App.tsx'), content: buildGeneratedAppSource() },
+    { relativePath: path.join('src', 'index.css'), content: buildIndexCssSource() },
+    { relativePath: path.join('src', 'blocks.tsx'), content: artifacts ? buildArtifactBlocksModuleSource(artifacts) : buildBlocksModuleSource() },
     { relativePath: path.join('src', 'site-data.ts'), content: buildSiteDataSource(previewContent) },
     { relativePath: path.join('src', 'styles.css'), content: buildStylesSource() },
+    { relativePath: path.join('src', 'site', 'site-data.ts'), content: buildSiteDataReExportSource() },
+    { relativePath: path.join('src', 'site', 'section-registry.ts'), content: buildSectionRegistrySource(bodySections, artifacts) },
+    { relativePath: path.join('src', 'pages', 'LandingPage.tsx'), content: buildLandingPageSource(bodySections) },
+    { relativePath: path.join('src', 'hooks', 'useSelectedSections.ts'), content: buildUseSelectedSectionsHookSource() },
+    { relativePath: path.join('src', 'lib', 'utils.ts'), content: buildGeneratedUtilsSource() },
+    { relativePath: path.join('src', 'lib', 'icons.ts'), content: buildGeneratedIconsSource() },
+    { relativePath: path.join('src', 'lib', 'theme.ts'), content: buildGeneratedThemeSource() },
+    { relativePath: path.join('src', 'components', 'layout', 'SiteNavbar.tsx'), content: buildGeneratedNavbarSource() },
+    { relativePath: path.join('src', 'components', 'layout', 'SiteFooter.tsx'), content: buildGeneratedFooterSource() },
+    { relativePath: path.join('src', 'components', 'ui', 'button.tsx'), content: buildGeneratedUiButtonSource() },
+    { relativePath: path.join('src', 'components', 'ui', 'card.tsx'), content: buildGeneratedUiCardSource() },
+    { relativePath: path.join('src', 'components', 'ui', 'badge.tsx'), content: buildGeneratedUiBadgeSource() },
+    { relativePath: path.join('src', 'components', 'ui', 'input.tsx'), content: buildGeneratedUiInputSource() },
+    { relativePath: path.join('src', 'components', 'ui', 'textarea.tsx'), content: buildGeneratedUiTextareaSource() },
+    ...sectionFiles,
   ];
 }
 
-export async function syncReactViteGeneratedSite(siteDir: string, source: unknown, meta: GeneratedSiteMeta) {
+export async function syncReactViteGeneratedSite(
+  siteDir: string,
+  source: unknown,
+  meta: GeneratedSiteMeta,
+  artifacts?: GeneratedReactViteArtifacts
+) {
   const previewContent = createPreviewContent(source, meta);
-  const files = buildGeneratedFiles(siteDir, previewContent);
+  const files = buildGeneratedFiles(siteDir, previewContent, artifacts);
 
   await Promise.all(
     files.map(async (file) => {

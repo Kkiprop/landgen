@@ -90,6 +90,8 @@ export interface GeneratedSiteOutput {
   framework?: 'next-runtime' | 'react-vite';
   appEntry?: string;
   blocksEntry?: string;
+  pageEntry?: string;
+  sectionsDir?: string;
 }
 
 export interface GeneratedSiteMeta {
